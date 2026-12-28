@@ -1,0 +1,407 @@
+{
+  "_notice": "Synthetic data. No real people. SSNs use the 000 prefix, which is never issued; phone numbers use the reserved 555-01xx range.",
+  "nurses": [
+    {
+      "id": "N1",
+      "assigned": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005"
+      ]
+    },
+    {
+      "id": "N2",
+      "assigned": [
+        "P006",
+        "P007",
+        "P008",
+        "P009",
+        "P010"
+      ]
+    }
+  ],
+  "patients": [
+    {
+      "id": "P001",
+      "nurse": "N1",
+      "name": "Harold Whitcomb",
+      "mrn": "MRN70447",
+      "age": 71,
+      "room": "4A",
+      "ssn": "000-47-3816",
+      "phone": "202-555-0101",
+      "insurance_id": "NWH-73A-4418",
+      "address": "14 Juniper Loop, Fairhaven",
+      "diagnosis": "Community-acquired pneumonia",
+      "allergies": [
+        {
+          "text": "Penicillin",
+          "key": "penicillin"
+        }
+      ],
+      "code_status": "DNR",
+      "medications": [
+        {
+          "text": "Levofloxacin 750 mg IV daily",
+          "key": "levofloxacin"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Repeat chest X-ray at 06:00",
+          "key": "chest x-ray"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Slept well. Oxygen weaned to 2 L nasal cannula."
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "nurse": "N1",
+      "name": "Denise Okafor",
+      "mrn": "MRN70584",
+      "age": 58,
+      "room": "4B",
+      "ssn": "000-62-9054",
+      "phone": "202-555-0102",
+      "insurance_id": "NWH-18C-7265",
+      "address": "902 Quarry Street, Millbrook",
+      "diagnosis": "Heart failure exacerbation",
+      "allergies": [
+        {
+          "text": "Sulfa drugs",
+          "key": "sulfa"
+        }
+      ],
+      "code_status": "Full code",
+      "medications": [
+        {
+          "text": "Furosemide 40 mg IV twice daily",
+          "key": "furosemide"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Recheck potassium at 22:00",
+          "key": "potassium"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Net negative 1.2 L today. Daily weights continue."
+        }
+      ]
+    },
+    {
+      "id": "P003",
+      "nurse": "N1",
+      "name": "Walter Marsh",
+      "mrn": "MRN70721",
+      "age": 80,
+      "room": "4C",
+      "ssn": "000-35-7291",
+      "phone": "202-555-0103",
+      "insurance_id": "NWH-56K-3097",
+      "address": "7 Lantern Court, Eastbridge",
+      "diagnosis": "Hip fracture, post-op day 1",
+      "allergies": [
+        {
+          "text": "Codeine",
+          "key": "codeine"
+        }
+      ],
+      "code_status": "DNR",
+      "medications": [
+        {
+          "text": "Enoxaparin 40 mg SC daily",
+          "key": "enoxaparin"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Call daughter Elena Marsh about discharge plans",
+          "key": "discharge plans"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Pain controlled at rest. Worked with physical therapy."
+        }
+      ]
+    },
+    {
+      "id": "P004",
+      "nurse": "N1",
+      "name": "Priya Raman",
+      "mrn": "MRN70858",
+      "age": 34,
+      "room": "4D",
+      "ssn": "000-81-4620",
+      "phone": "202-555-0104",
+      "insurance_id": "NWH-92F-1853",
+      "address": "3310 Orchard Way, Fairhaven",
+      "diagnosis": "Diabetic ketoacidosis, resolving",
+      "allergies": [
+        {
+          "text": "Latex",
+          "key": "latex"
+        }
+      ],
+      "code_status": "Full code",
+      "medications": [
+        {
+          "text": "Insulin glargine 18 units nightly",
+          "key": "glargine"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Hourly glucose checks until midnight",
+          "key": "glucose"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Tolerating diet. Do not give the 21:00 snack until glucose is checked."
+        }
+      ]
+    },
+    {
+      "id": "P005",
+      "nurse": "N1",
+      "name": "Luis Cardenas",
+      "mrn": "MRN70995",
+      "age": 66,
+      "room": "4E",
+      "ssn": "000-29-5738",
+      "phone": "202-555-0105",
+      "insurance_id": "NWH-40B-6671",
+      "address": "51 Mill Pond Road, Millbrook",
+      "diagnosis": "Upper GI bleed",
+      "allergies": [
+        {
+          "text": "Aspirin",
+          "key": "aspirin"
+        }
+      ],
+      "code_status": "Full code",
+      "medications": [
+        {
+          "text": "Pantoprazole 40 mg IV twice daily",
+          "key": "pantoprazole"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Recheck hemoglobin at 02:00",
+          "key": "hemoglobin"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "No further bleeding this shift. Two units transfused earlier."
+        }
+      ]
+    },
+    {
+      "id": "P006",
+      "nurse": "N2",
+      "name": "Ruth Ellingsen",
+      "mrn": "MRN71132",
+      "age": 77,
+      "room": "5A",
+      "ssn": "000-74-1982",
+      "phone": "202-555-0106",
+      "insurance_id": "NWH-65D-8820",
+      "address": "228 Harbor Lane, Eastbridge",
+      "diagnosis": "Ischemic stroke",
+      "allergies": [
+        {
+          "text": "Iodinated contrast",
+          "key": "contrast"
+        }
+      ],
+      "code_status": "DNR",
+      "medications": [
+        {
+          "text": "Clopidogrel 75 mg daily",
+          "key": "clopidogrel"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Swallow evaluation before breakfast",
+          "key": "swallow evaluation"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Left-sided weakness unchanged. Fall precautions in place."
+        }
+      ]
+    },
+    {
+      "id": "P007",
+      "nurse": "N2",
+      "name": "Marcus Bellamy",
+      "mrn": "MRN71269",
+      "age": 45,
+      "room": "5B",
+      "ssn": "000-53-6407",
+      "phone": "202-555-0107",
+      "insurance_id": "NWH-27H-5549",
+      "address": "19 Copperfield Terrace, Fairhaven",
+      "diagnosis": "Cellulitis of the left leg",
+      "allergies": [
+        {
+          "text": "Vancomycin",
+          "key": "vancomycin"
+        }
+      ],
+      "code_status": "Full code",
+      "medications": [
+        {
+          "text": "Cefazolin 2 g IV every 8 hours",
+          "key": "cefazolin"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Mark and measure the wound border at 20:00",
+          "key": "wound border"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Redness slightly improved since this morning."
+        }
+      ]
+    },
+    {
+      "id": "P008",
+      "nurse": "N2",
+      "name": "Elena Marsh",
+      "mrn": "MRN71406",
+      "age": 52,
+      "room": "5C",
+      "ssn": "000-96-2175",
+      "phone": "202-555-0108",
+      "insurance_id": "NWH-81M-9036",
+      "address": "640 Birchwood Drive, Eastbridge",
+      "diagnosis": "Acute pancreatitis",
+      "allergies": [
+        {
+          "text": "Morphine",
+          "key": "morphine"
+        }
+      ],
+      "code_status": "Full code",
+      "medications": [
+        {
+          "text": "Hydromorphone 0.5 mg IV as needed",
+          "key": "hydromorphone"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Repeat lipase with morning labs",
+          "key": "lipase"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Nausea improving. Remains NPO."
+        }
+      ]
+    },
+    {
+      "id": "P009",
+      "nurse": "N2",
+      "name": "Tobias Lindqvist",
+      "mrn": "MRN71543",
+      "age": 69,
+      "room": "5D",
+      "ssn": "000-18-8349",
+      "phone": "202-555-0109",
+      "insurance_id": "NWH-39T-2714",
+      "address": "85 Foundry Row, Millbrook",
+      "diagnosis": "COPD exacerbation",
+      "allergies": [
+        {
+          "text": "Azithromycin",
+          "key": "azithromycin"
+        }
+      ],
+      "code_status": "DNR",
+      "medications": [
+        {
+          "text": "Prednisone 40 mg daily",
+          "key": "prednisone"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Arterial blood gas at 04:00",
+          "key": "blood gas"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Target oxygen saturation 88 to 92 percent."
+        }
+      ]
+    },
+    {
+      "id": "P010",
+      "nurse": "N2",
+      "name": "Naomi Feldstein",
+      "mrn": "MRN71680",
+      "age": 29,
+      "room": "5E",
+      "ssn": "000-67-3512",
+      "phone": "202-555-0110",
+      "insurance_id": "NWH-14P-6083",
+      "address": "4 Sycamore Close, Fairhaven",
+      "diagnosis": "Pyelonephritis",
+      "allergies": [
+        {
+          "text": "Ceftriaxone",
+          "key": "ceftriaxone"
+        }
+      ],
+      "code_status": "Full code",
+      "medications": [
+        {
+          "text": "Gentamicin 320 mg IV daily",
+          "key": "gentamicin"
+        }
+      ],
+      "pending_tasks": [
+        {
+          "text": "Gentamicin trough before the next dose",
+          "key": "trough"
+        }
+      ],
+      "notes": [
+        {
+          "source": "Nursing note",
+          "text": "Fever down to 37.8. Drinking well."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Plan: PHI Control Bench V1
 
-Status: awaiting approval
+Status: approved; tasks 1-6 built 2026-12-28
 
 ## Order
 

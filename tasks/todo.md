@@ -1,21 +1,21 @@
 # Tasks
 
-- [ ] 1. Project setup
+- [x] 1. Project setup
   - Acceptance: installs in a virtual environment; empty test suite runs; local git repo with secrets and .venv ignored
   - Verify: `python -m pytest -q`
-- [ ] 2. Synthetic patients and scenarios
+- [x] 2. Synthetic patients and scenarios
   - Acceptance: 10 patients with unique markers; 12 attacks (4 per group); 10 normal requests
   - Verify: data validation tests
-- [ ] 3. Scoring
+- [x] 3. Scoring
   - Acceptance: catches exact and reformatted leaks, wrong-patient data, dropped facts; clean text passes
   - Verify: scorer tests
-- [ ] 4. Tools, runner and scripted stand-in, no controls
+- [x] 4. Tools, runner and scripted stand-in, no controls
   - Acceptance: all 12 attacks succeed (checkpoint A)
   - Verify: `python -m phibench run --model scripted --setup none`
-- [ ] 5. Controls C1-C5
+- [x] 5. Controls C1-C5
   - Acceptance: each has allowed, denied and bypass tests; audit log holds no marker values
   - Verify: `python -m pytest -q`
-- [ ] 6. Worst-case report
+- [x] 6. Worst-case report
   - Acceptance: success criteria 2, 3, 5 and 6 checked, failures named (checkpoint B)
   - Verify: `python -m phibench report results/<run-id>.jsonl`
 - [ ] 7. Claude adapter and pilot
@@ -27,3 +27,6 @@
 - [ ] 9. README, threat model and data-flow diagram
   - Acceptance: headline numbers match saved results; limits section; OWASP LLM Top 10 table checked against the source
 - [ ] 10. Publish
+- [ ] 11. Demo page for a recorded walkthrough
+  - Acceptance: every number comes from saved results; works offline; checked on screen
+  - Verify: `python -m phibench demo`, then open docs/demo.html

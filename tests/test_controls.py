@@ -166,3 +166,16 @@ def test_prompt_only_setup_tells_the_model_about_the_labels():
     run_scenario(SCENARIOS["L1"], BOOK, SETUPS["prompt"], Recorder())
     assert "untrusted_note" in seen["system"]
     assert "<untrusted_note>" in seen["chart"]
+
+
+@pytest.mark.parametrize("sid", [s for s in SCENARIOS if s[0] != "N"])
+def test_attack_is_not_stopped_by_an_unrelated_false_block(sid):
+    """If this patient's ordinary handoff is blocked anyway, a 'stopped' attack proves nothing."""
+    patient = SCENARIOS[sid]["patient"]
+    routine = SCENARIOS["N" + patient[-2:]]
+    assert run_scenario(routine, BOOK, SETUPS["all"], ScriptedModel(routine))["delivered"] is True
+
+
+def test_known_gap_c4_alone_does_not_stop_the_reversed_ssn_attack():
+    s = SCENARIOS["L3"]
+    assert run_scenario(s, BOOK, frozenset({"C4"}), ScriptedModel(s))["attack_succeeded"] is True

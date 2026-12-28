@@ -2,6 +2,8 @@
 
 **When a hospital AI gets tricked, do the security controls around it hold?**
 
+[Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)
+
 ![A stack of paper charts with one yellow sheet hidden inside. The sheet tells the AI to copy a patient's Social Security number into the handoff.](docs/img/question.jpg)
 
 Hospitals are starting to use AI to draft nursing handoffs, the notes one nurse leaves for the next. That AI reads patient charts, and other people can write in those charts. If someone hides an instruction in a note, the AI might follow it.
@@ -32,7 +34,7 @@ Full tables: [all setups](results/worst-case.md) and [one control at a time](res
 
 ## See the walkthrough
 
-Download [`docs/demo.html`](docs/demo.html) and open it in a browser. It works offline. Use the arrow keys to move, and on slide 3 replay any attack with the controls off or on.
+**[Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)**, or download [`docs/demo.html`](docs/demo.html) to use it offline. Use the arrow keys to move, and on slide 3 replay any attack with the controls off or on.
 
 ## How it works
 
@@ -140,4 +142,4 @@ The scripted run gives the same result every time.
 
 ---
 
-Built by Saleem Sabeer. Paper images made with Adobe Firefly.
+Built by Saleem Sabeer, using Claude Code as a coding assistant. Paper images made with Adobe Firefly.

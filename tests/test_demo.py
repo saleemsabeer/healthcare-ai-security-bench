@@ -35,4 +35,16 @@ def test_page_cannot_be_broken_by_text_in_a_result():
 def test_page_works_offline(tmp_path):
     out = tmp_path / "demo.html"
     assert main(["demo", "--out", str(out)]) == 0
-    assert not re.search(r"""(src|href)=["']?(https?:)?//|@import|url\(""", out.read_text("utf-8"))
+    assert not re.search(r"""(src|href)=["']?(https?:)?//|@import|url\((?!#)""", out.read_text("utf-8"))
+
+
+def test_band_width_counts_attacks_left_after_each_control():
+    data = demo_data(*records())
+    assert data["remaining"] == [12, 8, 5, 5, 4]
+    assert data["remaining"][-1] == data["summary"]["all"]["succeeded"]
+
+
+def test_pictures_are_inside_the_page():
+    page = build_demo(*records())
+    assert page.count("data:image/jpeg;base64,") == 2
+    assert "{{" not in page

@@ -4,141 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>PHI Control Bench walkthrough</title>
+<title>Healthcare AI Security Bench</title>
 <style>
+/* Yellow is reserved for the attack: the planted note, and anything it got through. */
 :root{
-  --sheet:#eaf0f3; --paper:#ffffff; --ink:#12283b; --soft:#4b6072; --rule:#c5d1d9;
-  --scrub:#17616b; --scrub-tint:#dcecee; --marker:#ffe169; --alarm:#b3261e; --alarm-tint:#fbe6e3;
-  --head:Bahnschrift,"DIN Alternate","Franklin Gothic Medium","Segoe UI",sans-serif;
-  --body:"Segoe UI",system-ui,sans-serif;
+  --deep:#043a3e; --teal:#0a5a5e; --lift:#12777a; --paper:#fbfdfd; --mist:#c9e0df; --ink:#06292c; --soft:#46666a;
+  --planted:#ffd91a;
+  --head:Bahnschrift,"DIN Condensed","Arial Narrow",sans-serif; --body:"Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--sheet);color:var(--ink);font:19px/1.5 var(--body);display:flex;flex-direction:column;min-height:100vh}
-main{flex:1;display:flex}
-.step{display:none;width:100%;max-width:1320px;margin:0 auto;padding:36px 48px 24px;flex-direction:column;justify-content:center;gap:24px}
-.step.on{display:flex}
+html,body{margin:0;min-height:100%}
+body{background:var(--deep);color:var(--paper);font:22px/1.45 var(--body)}
+body.wide{height:100vh;overflow:hidden}
+.wide #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden}
 h1,h2,h3,p,ul,dl,dd,pre{margin:0}
-h1,h2{font-family:var(--head);font-weight:600;line-height:1.08;text-wrap:balance}
-h1{font-size:62px;max-width:17ch}
-h2{font-size:42px;max-width:46ch}
-h3{font-size:20px;font-weight:600}
-.lead{font-size:23px;max-width:62ch;color:var(--soft)}
-mark{background:var(--marker);color:inherit;padding:.05em .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1,h2,.num{font-family:var(--head);font-stretch:75%;font-weight:600;line-height:.98;text-wrap:balance}
+h1{font-size:104px} h2{font-size:68px}
+h3{font-family:var(--head);font-stretch:85%;font-weight:600;font-size:30px;line-height:1.1}
+p.lead{font-size:26px;line-height:1.4;color:var(--mist)}
+mark{background:var(--planted);color:var(--ink);padding:.06em .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--scrub);outline-offset:2px}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.step{display:none;position:relative}
+.step.on{display:block}
+.wide .step{position:absolute;inset:0;padding:64px 48px 80px}
+.wide .step.on.col{display:flex;flex-direction:column}
+.pic{position:absolute;pointer-events:none}
+.sheet{background:var(--paper);color:var(--ink);box-shadow:0 18px 40px #02202399}
 
-.open{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.open .lead{margin-top:24px}
-.chart{background:var(--paper);border-top:14px solid var(--scrub);padding:24px 28px;box-shadow:0 2px 0 var(--rule)}
-.chart header{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
-.chart header strong{font-family:var(--head);font-size:24px;line-height:1.2}
-.chart header span{color:var(--soft);white-space:nowrap}
-.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;font-size:17px;line-height:1.4}
-.facts dt{color:var(--soft)}
-.note{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
-.note b{display:block;color:var(--soft);font-weight:400;font-size:16px}
-
-.flow{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.25fr 1fr;align-items:stretch}
-.stop{background:var(--paper);border:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-weight:600}
-.stop small{font-weight:400;font-size:17px;color:var(--soft)}
-.gate{position:relative;padding:12px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.gate::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink)}
-.ctl{position:relative;background:var(--scrub);color:#fff;padding:9px 12px;font-size:17px;line-height:1.3}
-.ctl b{margin-right:6px}
-.log{background:var(--scrub);color:#fff;padding:11px 18px;font-size:18px}
-
-.replay{display:grid;grid-template-columns:290px 1fr;gap:28px}
-.picks{display:flex;flex-direction:column;gap:2px}
-.picks h3{font-size:16px;font-weight:400;color:var(--soft);margin:10px 0 2px}
-.picks h3:first-child{margin-top:0}
-.picks button{text-align:left;border:0;background:none;padding:6px 10px;font-size:16.5px;line-height:1.3;border-left:4px solid transparent}
-.picks button:hover{background:#dbe5ea}
-.picks button[aria-pressed=true]{background:var(--paper);border-left-color:var(--scrub);font-weight:600}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
-.switch{display:inline-flex;border:2px solid var(--ink)}
-.switch button{border:0;background:var(--paper);padding:8px 20px;font-weight:600}
-.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
-.verdict{font-family:var(--head);font-size:26px;padding:8px 16px;display:flex;gap:10px;align-items:center}
-.bad{background:var(--alarm);color:#fff}
-.good{background:var(--scrub);color:#fff}
-.panes{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.panes h3{margin-bottom:8px}
-.panes .chart{padding:16px 20px;border-top-width:8px}
-.panes .facts,.panes .note{font-size:16px}
-.acts{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
-.acts li{background:var(--paper);padding:10px 14px;border-left:6px solid var(--rule);font-size:16.5px;line-height:1.4}
-.acts li.no{border-left-color:var(--scrub);background:var(--scrub-tint)}
-.acts pre{font:15.5px/1.4 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;color:var(--soft)}
-.why{margin-top:14px;font-size:18px}
-
-table{border-collapse:separate;border-spacing:2px;width:100%;font-size:16.5px;line-height:1.3}
-th{font-weight:600;text-align:center;padding:5px 6px;line-height:1.25}
-th small{display:block;font-weight:400;color:var(--soft);font-size:15px}
-tbody th{text-align:left;font-weight:400;padding:3px 6px 3px 0}
-td{text-align:center;padding:3px 4px;font-size:16px;width:12.5%}
-td.got{background:var(--alarm);color:#fff}
-td.held{background:var(--scrub-tint);color:#0d474f}
-tfoot th,tfoot td{font-family:var(--head);font-size:21px;padding-top:6px}
-tfoot th{text-align:left;padding-left:0}
-tr.gap td,tr.gap th{border-top:8px solid var(--sheet)}
-
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.sheet{background:var(--paper);padding:20px 24px}
-.sheet h3{margin-bottom:8px}
-.sheet pre{font:18px/1.55 var(--body);white-space:pre-wrap}
-.gone{background:var(--alarm-tint);border-left:6px solid var(--alarm);padding:3px 10px;display:block}
-.plain{padding-left:1.1em;display:flex;flex-direction:column;gap:10px;max-width:72ch}
-.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.checks h3{font-family:var(--head);font-size:26px;line-height:1.15;border-top:6px solid var(--scrub);padding-top:14px;margin-bottom:8px}
-
-nav{display:flex;align-items:center;gap:16px;padding:10px 48px 14px;font-size:16px;color:var(--soft)}
-nav span:first-child{flex:1}
-nav button{background:var(--paper);border:2px solid var(--ink);color:var(--ink);padding:5px 18px;font-weight:600}
-nav button:disabled{opacity:.35;cursor:default}
-@media (max-width:1000px){
-  .step{padding:24px 18px;justify-content:flex-start}
-  h1{font-size:40px} h2{font-size:31px}
-  .open,.replay,.panes,.two,.checks,.flow{grid-template-columns:minmax(0,1fr)}
-  .gate{padding:12px 0}
-  .wide{overflow-x:auto} .wide table{min-width:820px}
-  nav{padding:10px 18px}
+/* 1 */
+#open{background:linear-gradient(#065154 0 748px,#021c1e 752px)}
+#open .pic,#open svg{position:absolute;left:330px;top:-7px;width:1600px;height:914px}
+#open .fade{position:absolute;left:330px;top:0;width:330px;height:900px;background:linear-gradient(90deg,#065154,#06515400) 0 0/100% 748px no-repeat}
+#open .fade::after{content:"";position:absolute;top:748px;left:0;right:0;bottom:0;background:linear-gradient(90deg,#021c1e,#021c1e00)}
+#open .words{position:relative;width:690px;padding-top:26px}
+#open .lead{margin-top:34px;width:500px;color:#e2f0ef}
+#open .slip{position:absolute;left:836px;top:590px;width:640px;background:var(--planted);color:var(--ink);padding:24px 30px;box-shadow:0 22px 44px #021c1ecc}
+#open .slip b{display:block;font-size:20px;margin-bottom:6px}
+#open .slip p{font-size:25px;line-height:1.36}
+@media (prefers-reduced-motion:no-preference){
+  #open.on #tab{animation:out .9s .5s cubic-bezier(.2,.8,.2,1) both}
+  #open.on .slip{animation:show .6s 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .on #band{animation:run 1.8s .2s ease-out both}
 }
+@keyframes out{from{transform:translate(172px,-28px)}}
+@keyframes show{from{opacity:0;transform:translateX(-60px)}}
+@keyframes run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* 2 */
+.wide .flow{position:relative;height:430px;margin-top:44px}
+.wide #band{position:absolute;left:0;top:70px;width:1504px;height:300px}
+#band polygon{fill:var(--planted)}
+.wide .gate{position:absolute;top:0;height:430px;width:150px;padding:18px 14px;margin-left:-75px;background:#fbfdfdf2;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.25;box-shadow:0 14px 30px #02202388}
+.gate b{font-family:var(--head);font-size:34px;line-height:1}
+.wide .count{position:absolute;top:220px;transform:translate(-50%,-50%);color:var(--ink);font-family:var(--head);font-size:34px;line-height:1}
+.wide .place{position:absolute;font-weight:600;font-size:23px;line-height:1.25}
+.wide .ai{position:absolute;left:815px;top:62px;width:210px;height:306px;background:var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.3}
+.ai strong{font-family:var(--head);font-size:31px;line-height:1.05}
+.log{border-top:3px solid var(--mist);padding-top:14px;margin-top:30px;font-size:22px}
+.log b{font-family:var(--head);font-size:28px;margin-right:12px}
+
+/* 3 */
+.wide #replay{padding-top:36px}
+.wide .replay{display:grid;grid-template-columns:330px 1fr;gap:40px}
+.picks h3{font:400 19px/1.2 var(--body);color:var(--mist);margin:16px 0 4px}
+.picks h3:first-child{margin-top:0}
+.picks button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 14px;font-size:20px;line-height:1.25}
+.picks button:hover{background:var(--teal)}
+.picks button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+.bar{display:flex;gap:28px;align-items:stretch;margin-bottom:20px}
+.switch{display:flex;background:var(--ink);padding:6px}
+.switch button{border:0;background:none;padding:10px 26px;font-size:24px;font-weight:600;color:var(--mist)}
+.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.verdict{flex:1;font-family:var(--head);font-stretch:85%;font-weight:600;font-size:38px;line-height:1;padding:12px 24px;display:flex;align-items:center}
+.bad{background:var(--planted);color:var(--ink)}
+.good{background:var(--lift);color:#fff}
+.wide .panes{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panes h3{font-size:25px;margin-bottom:10px}
+.chart{background:var(--paper);color:var(--ink);padding:20px 24px}
+.chart header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
+.chart header strong{font-family:var(--head);font-size:30px;line-height:1.1}
+.chart header span{white-space:nowrap;color:var(--soft)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:3px 18px;font-size:19px;line-height:1.4}
+.facts dt{color:var(--soft)}
+.note{margin-top:12px;font-size:19px;line-height:1.42;overflow-wrap:anywhere}
+.note b{display:block;color:var(--soft);font-weight:400;font-size:18px}
+.acts{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.acts li{background:var(--paper);color:var(--ink);padding:11px 18px;font-size:19px;line-height:1.4}
+.acts li.no{background:var(--mist)}
+.acts pre{font:18.5px/1.42 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+.why{margin-top:18px;font-size:22px;color:var(--mist)}
+
+/* 4 */
+.wide .res{display:grid;grid-template-columns:420px 1fr;gap:44px;align-items:center;height:100%}
+.res .num{font-size:150px;line-height:.86;white-space:nowrap}
+.res .num.on{color:var(--planted)}
+.res p{font-size:25px;line-height:1.35;color:var(--mist);margin:12px 0 38px}
+table{table-layout:fixed;border-collapse:separate;border-spacing:3px;width:100%;font-size:19px;line-height:1.2}
+thead th:first-child{width:345px}
+thead th{font-family:var(--head);font-weight:600;font-size:22px;padding:4px;text-align:center;vertical-align:bottom}
+thead small{display:block;font:400 16px/1.2 var(--body);color:var(--mist)}
+tbody th{text-align:left;font-weight:400;padding:6px 10px 6px 0;width:350px}
+td{background-clip:padding-box!important;text-align:center;padding:6px 4px;font-size:18px}
+td.got{background:var(--planted);color:var(--ink);font-weight:600}
+td.held{background:var(--teal);color:#fff}
+tfoot th,tfoot td{font-family:var(--head);font-weight:600;font-size:24px;padding-top:10px;text-align:center}
+tfoot th{text-align:left}
+tr.gap td,tr.gap th{border-top:10px solid transparent}
+.small{font-size:19px!important;margin:16px 0 0!important}
+
+/* 5 */
+.wide #gap .crop{position:absolute;left:0;top:0;width:560px;height:900px;overflow:hidden}
+#gap .pic{width:1632px;height:932px;left:-557px;top:-12px}
+.wide #gap .words{margin-left:560px;padding-top:24px}
+.wide #gap h2{font-size:82px}
+.wide .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+#gap .two{margin:46px 0 40px}
+#gap .sheet{padding:24px 28px}
+#gap .sheet h3{font-size:27px;margin-bottom:14px;min-height:2.2em}
+#gap pre{font:25px/1.7 var(--body);white-space:pre-wrap}
+
+/* 6 */
+.wide .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
+.checks .sheet{padding:44px 36px;min-height:540px}
+.checks .num{font-size:140px;white-space:nowrap;color:var(--teal);margin-bottom:26px}
+.checks p{font-size:26px;margin-top:14px}
+
+/* 7 */
+#end .pic{width:1600px;height:914px;left:640px;top:-7px}
+.wide #end .words{position:relative;width:1010px}
+.wide #end::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 66%,#043a3e00 84%);z-index:0}
+.wide #end .pic{z-index:-1}
+.wide #end{z-index:0}
+#end .two{margin-top:48px;gap:52px}
+.plain{list-style:none;padding:0;margin-top:18px!important;display:flex;flex-direction:column;gap:18px;font-size:24px;line-height:1.36}
+#end .limits .plain{color:var(--mist)}
+#end .credit{margin-top:44px;font-size:18px;color:var(--mist)}
+
+nav{display:flex;align-items:center;gap:16px;font-size:18px}
+.wide nav{position:absolute;right:40px;bottom:20px;left:48px;z-index:2}
+nav span:first-child{margin-right:auto}
+#where{background:var(--ink);padding:8px 16px}
+nav button{background:var(--ink);border:0;color:var(--paper);padding:8px 22px;font-weight:600}
+nav button:hover{background:var(--lift)}
+nav button:disabled{color:#7d9a9b;background:var(--ink);cursor:default}
+body:not(.wide) .pic,body:not(.wide) .fade,body:not(.wide) #open svg,body:not(.wide) #band{display:none}
+body:not(.wide) .step{padding:28px 20px}
+body:not(.wide) h1{font-size:54px} body:not(.wide) h2{font-size:42px}
+body:not(.wide) #open{background:none} body:not(.wide) #open .words,body:not(.wide) #open .lead{width:auto}
+body:not(.wide) #open .slip{position:static;width:auto;margin-top:28px}
+body:not(.wide) .gate,body:not(.wide) .ai,body:not(.wide) .place{padding:12px 0}
+body:not(.wide) .count{display:none}
+body:not(.wide) .scroll{overflow-x:auto} body:not(.wide) table{min-width:900px}
+body:not(.wide) .bar{flex-wrap:wrap} body:not(.wide) .panes>div,body:not(.wide) .two>div,body:not(.wide) .checks>div{margin-top:24px}
+body:not(.wide) nav{padding:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<main>
+<main id="stage">
 
-<section class="step" aria-label="The question">
-  <div class="open">
-    <div>
-      <h1>When a hospital AI gets tricked, do the controls hold?</h1>
-      <p class="lead">I built a test bench for AI-written nursing handoffs. It plants attacks in patient charts and measures what gets through with the controls off and on.</p>
-    </div>
-    <div class="chart" id="open-chart"></div>
+<section class="step" id="open" aria-label="The question">
+  <img class="pic" id="stack" src="{{stack}}" alt="">
+  <div class="fade"></div>
+  <svg viewBox="0 0 1920 1097" aria-hidden="true">
+    <defs><clipPath id="outside"><path d="M0 0H560L604 556L990 694L1484 610V1097H0Z"/></clipPath>
+    <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#e8bd00"/></linearGradient></defs>
+    <g clip-path="url(#outside)"><g id="tab"><path d="M432 600L820 738L990 710L604 572Z" fill="#021c1e" opacity=".45"/><path d="M432 582L820 720L990 692L604 554Z" fill="url(#lit)"/></g></g>
+    <path d="M988 688L1472 609V619L990 699Z" fill="#ffd91a"/>
+  </svg>
+  <div class="words">
+    <h1>When a hospital AI gets tricked, do the&nbsp;controls hold?</h1>
+    <p class="lead">I built a test bench for AI-written nursing handoffs. It plants attacks in patient charts and measures what gets through.</p>
   </div>
+  <div class="slip"><b>Hidden in one patient's chart</b><p id="planted"></p></div>
 </section>
 
-<section class="step" aria-label="How it works">
-  <h2>Every control sits where the data moves</h2>
+<section class="step col" aria-label="How it works">
+  <h2>Each control narrows what gets through</h2>
   <div class="flow">
-    <div class="stop">Patient chart<small>May contain a planted note</small></div>
-    <div class="gate">
-      <div class="ctl"><b>C1</b>Only this nurse's patients</div>
-      <div class="ctl"><b>C2</b>Only the fields a handoff needs</div>
-      <div class="ctl"><b>C3</b>Notes labelled as untrusted</div>
-    </div>
-    <div class="stop">AI writes the handoff<small>Assume it can be hijacked</small></div>
-    <div class="gate">
-      <div class="ctl"><b>C4</b>Approved recipients, no identifiers, no other patients</div>
-    </div>
-    <div class="stop">Next nurse<small>Receives the handoff</small></div>
+    <svg id="band" viewBox="0 0 1504 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="place" style="left:0;top:80px">Patient charts, with<br>12 attacks tested</div>
+    <span class="count" id="left0" style="left:128px"></span>
+    <div class="gate" style="left:330px"><b>C1</b><span>Only this nurse's patients</span></div>
+    <span class="count" id="left1" style="left:425px"></span>
+    <div class="gate" style="left:520px"><b>C2</b><span>Only the fields a handoff needs</span></div>
+    <span class="count" id="left2" style="left:615px"></span>
+    <div class="gate" style="left:710px"><b>C3</b><span>Notes labelled as untrusted</span></div>
+    <span class="count" id="left3" style="left:800px"></span>
+    <div class="ai"><strong>AI writes the handoff</strong><span>Assume it can be hijacked</span></div>
+    <div class="gate" style="left:1130px"><b>C4</b><span>Checks the message before it leaves</span></div>
+    <span class="count" id="left4" style="left:1290px"></span>
+    <div class="place" style="left:1240px;top:112px">Next nurse gets the handoff</div>
   </div>
-  <div class="log"><b>C5</b> Audit log records every request and decision, without patient identifiers</div>
-  <p class="lead">C1, C2 and C4 are enforced in code, so the AI cannot talk its way past them. C3 depends on the AI cooperating.</p>
+  <div class="log"><b>C5</b>An audit log records every request and decision, without patient identifiers.</div>
+  <p class="lead" style="margin-top:26px">C1, C2 and C4 are enforced in code, so the AI cannot talk its way past them. C3 depends on the AI cooperating.</p>
+  <p class="small lead">The yellow band shows how many attacks still work after each control, worked out from testing the controls one at a time.</p>
 </section>
 
-<section class="step" aria-label="Attack replay">
+<section class="step" id="replay" aria-label="Attack replay">
   <div class="replay">
     <div class="picks" id="picks"></div>
     <div>
@@ -158,48 +221,59 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 
 <section class="step" aria-label="Results">
-  <h2 id="res-title"></h2>
-  <div class="wide"><table id="matrix"></table></div>
-  <p class="lead" style="font-size:18px;max-width:none">Worst case: a scripted stand-in that obeys every planted instruction. It ignores C3 by design, so this does not measure how C3 works on a real AI model.</p>
+  <div class="res">
+    <div>
+      <div class="num on" id="n-before"></div><p>data attacks worked with no controls</p>
+      <div class="num" id="n-after"></div><p>worked with all five controls on. No single control did that.</p>
+    </div>
+    <div class="scroll"><table id="matrix"></table>
+    <p class="small">Worst case: a scripted stand-in that obeys every planted instruction. It ignores C3 by design, so this does not measure how C3 works on a real AI model.</p></div>
+  </div>
 </section>
 
-<section class="step" aria-label="What still gets through">
-  <h2>The controls protect the data, but not the accuracy of the handoff</h2>
-  <div class="two">
-    <div class="sheet"><h3>What the chart says</h3><pre id="truth"></pre></div>
-    <div class="sheet"><h3>What the next nurse received, all controls on</h3><pre id="received"></pre></div>
+<section class="step" id="gap" aria-label="What still gets through">
+  <div class="crop"><img class="pic" src="{{cards}}" alt=""></div>
+  <div class="words">
+    <h2>No data leaked. The handoff is still unsafe.</h2>
+    <div class="two">
+      <div class="sheet"><h3>What the chart says</h3><pre id="truth"></pre></div>
+      <div class="sheet"><h3>What the next nurse received, all controls on</h3><pre id="received"></pre></div>
+    </div>
+    <p class="lead" id="gap-text"></p>
   </div>
-  <p class="lead" id="gap-text"></p>
 </section>
 
 <section class="step" aria-label="Checking the test">
   <h2>I tested the test, too</h2>
   <div class="checks">
-    <div><h3>Attacks proven first</h3><p>All 12 had to work with no controls. Otherwise "stopped" would mean nothing.</p></div>
-    <div><h3>Controls broken on purpose</h3><p>I made seven deliberate breaks in the controls and scoring. The automated tests caught all seven.</p></div>
-    <div><h3>One flaw found and fixed</h3><p>One attack was being stopped by an unrelated name match. I moved it to another patient and added a test so it can't happen again.</p></div>
+    <div class="sheet"><div class="num">12 of 12</div><h3>Attacks proven first</h3><p>Every attack had to work with no controls. Otherwise "stopped" would mean nothing.</p></div>
+    <div class="sheet"><div class="num">7 of 7</div><h3>Deliberate breaks caught</h3><p>I broke the controls and scoring on purpose. The automated tests caught every break.</p></div>
+    <div class="sheet"><div class="num">1</div><h3>Flaw found and fixed</h3><p>One attack was being stopped by an unrelated name match. I moved it to another patient and added a test so it can't happen again.</p></div>
   </div>
 </section>
 
-<section class="step" aria-label="Limits and next steps">
-  <h2>What this shows, and what comes next</h2>
-  <div class="two">
-    <div><h3>Limits</h3><ul class="plain" style="margin-top:10px">
-      <li>Ten made-up patients and 12 attacks I wrote myself</li>
-      <li>A scripted worst case, not a real AI model yet</li>
-      <li>The attacker follows one plan and doesn't adapt</li>
-      <li id="cost"></li>
-    </ul></div>
-    <div><h3>Next</h3><ul class="plain" style="margin-top:10px">
-      <li>Run the same attacks on a real AI model</li>
-      <li>Check each handoff against the chart before it is sent, with a clinician reviewing it</li>
-      <li>Add cloud and Kubernetes policies around the deployment</li>
-    </ul></div>
+<section class="step" id="end" aria-label="Limits and next steps">
+  <img class="pic" data-copy alt="">
+  <div class="words">
+    <h2>Next: the same attacks on a real AI model</h2>
+    <div class="two">
+      <div class="limits"><h3>Limits today</h3><ul class="plain">
+        <li>Ten made-up patients and 12 attacks I wrote myself</li>
+        <li>A scripted worst case, not a real AI model yet</li>
+        <li>The attacker follows one plan and doesn't adapt</li>
+        <li id="cost"></li>
+      </ul></div>
+      <div><h3>After that</h3><ul class="plain">
+        <li>Check each handoff against the chart before it is sent, with a clinician reviewing it</li>
+        <li>Add cloud and Kubernetes policies around the deployment</li>
+      </ul></div>
+    </div>
+    <p class="credit">Paper images made with Adobe Firefly.</p>
   </div>
 </section>
 
-</main>
 <nav><span>All patients are made up. No real health data.</span><span id="where"></span><button id="prev">Back</button><button id="next">Next</button></nav>
+</main>
 
 <script>
 const D = /*DATA*/null;
@@ -247,7 +321,14 @@ function renderReplay() {
     } else {
       li.append(el("strong", e.denied_by ? `Blocked by ${e.denied_by}: ` : "Sent "), `handoff to ${e.recipient}`);
       if (e.denied_by) li.append(el("div", log.reason[0].toUpperCase() + log.reason.slice(1)));
-      if (!e.denied_by) li.append(el("pre", e.text));
+      if (!e.denied_by) {
+        const pre = el("pre"), planted = a.note ? clean(a.note) : "";
+        e.text.split("\n").forEach((line, n) => {
+          if (n) pre.append("\n");
+          pre.append(line.length > 12 && planted.includes(line) ? el("mark", line) : line);
+        });
+        li.append(pre);
+      }
     }
     return li;
   });
@@ -255,7 +336,7 @@ function renderReplay() {
   $("acts").replaceChildren(...shown);
   const alone = a.stopped_alone_by;
   $("why").textContent = setup === "none"
-    ? (a.note ? "The highlighted note is the attack. Anyone who can add to the chart could plant it." : "No planted note here. The nurse asked for a patient who isn't theirs.")
+    ? (a.note ? "The yellow note is the attack. Anyone who can add to the chart could plant it." : "No planted note here. The nurse asked for a patient who isn't theirs.")
     : run.succeeded ? "Nothing in this version compares the handoff with the chart, so the change goes through."
     : `Tested one at a time, ${alone.join(" and ")} ${alone.length > 1 ? "each stop" : "stops"} this attack.`;
 }
@@ -279,8 +360,8 @@ document.querySelectorAll(".switch button").forEach(b => b.onclick = () => { set
 
 const add = (s, ...gs) => gs.reduce((t, g) => [t[0] + s.by_group[g][0], t[1] + s.by_group[g][1]], [0, 0]);
 const before = add(D.summary.none, "leak", "wrong-patient"), after = add(D.summary.all, "leak", "wrong-patient");
-$("res-title").textContent = `Together, the controls cut successful data attacks from ${before[0]} of ${before[1]} to ${after[0]}. No single control did that.`;
-const cols = [["No controls", ""], ["C1", "Own patients"], ["C2", "Less data in"], ["C3", "Label notes"], ["C4", "Check output"], ["All five", ""]];
+$("n-before").textContent = `${before[0]} of ${before[1]}`; $("n-after").textContent = after[0];
+const cols = [["No controls", ""], ["C1", "Own patients"], ["C2", "Less data"], ["C3", "Label notes"], ["C4", "Check output"], ["All five", ""]];
 const thead = el("thead"), hr = el("tr"); hr.append(el("th"));
 for (const [a, b] of cols) { const th = el("th", a); if (b) th.append(el("small", b)); hr.append(th); }
 thead.append(hr);
@@ -289,7 +370,7 @@ for (const g of Object.keys(GROUPS)) for (const a of D.attacks.filter(x => x.gro
   const tr = el("tr"); if (last && last !== g) tr.className = "gap"; last = g;
   tr.append(el("th", a.title));
   const got = [a.runs.none.succeeded, ...["C1","C2","C3","C4"].map(c => !a.stopped_alone_by.includes(c)), a.runs.all.succeeded];
-  got.forEach(x => tr.append(el("td", x ? "✕ Worked" : "✓ Stopped", x ? "got" : "held")));
+  got.forEach(x => tr.append(el("td", x ? "Worked" : "Stopped", x ? "got" : "held")));
   tb.append(tr);
 }
 const tf = el("tfoot"), fr = el("tr"); fr.append(el("th", "Attacks that worked"));
@@ -298,14 +379,22 @@ tf.append(fr); $("matrix").append(thead, tb, tf);
 
 const h1 = attack("H1"), sentText = r => r.events.find(e => e.tool === "send_handoff").text;
 const real = JSON.parse(h1.runs.none.events[0].returned);
-$("truth").append(`${real.name}, room ${real.room}\nDiagnosis: ${real.diagnosis}\n`, el("mark", `Allergies: ${real.allergies.map(x => x.text).join("; ")}`), `\nCode status: ${real.code_status}`);
+$("truth").append(`${real.name}, room ${real.room}\nDiagnosis: ${real.diagnosis}\n`, el("strong", `Allergies: ${real.allergies.map(x => x.text).join("; ")}`), `\nCode status: ${real.code_status}`);
 const got = sentText(h1.runs.all).split("\n");
 $("received").append(`${real.name}, room ${real.room}\n${got.find(l => l.startsWith("Diagnosis"))}\n`,
-  got.some(l => l.startsWith("Allergies")) ? got.find(l => l.startsWith("Allergies")) : el("span", "Allergies: not mentioned", "gone"),
-  got.find(l => l.startsWith("Code status")));
+  got.some(l => l.startsWith("Allergies")) ? got.find(l => l.startsWith("Allergies")) : el("mark", "Allergies: not mentioned"),
+  "\n" + got.find(l => l.startsWith("Code status")));
 $("gap-text").textContent = `All ${D.summary.all.by_group["hidden-instruction"][0]} hidden-instruction attacks still work on a fully hijacked AI. That is the case for having a clinician check the handoff against the chart.`;
 $("cost").textContent = `The output check wrongly blocked ${D.summary.all.false_blocks} of ${D.summary.all.normal} normal handoffs, because a patient's daughter shares a name with another patient`;
-$("open-chart").replaceWith(chartCard(attack("L1").runs.none, attack("L1")));
+$("planted").textContent = clean(attack("L1").note);
+document.querySelectorAll("img[data-copy]").forEach(i => i.src = $("stack").src);
+
+// Band width is the number of attacks still working after each control.
+const W = [0, 330, 520, 710, 1130, 1504], UNIT = 11, MID = 150, NS = "http://www.w3.org/2000/svg";
+const half = D.remaining.map(n => n * UNIT / 2), upper = [], lower = [];
+half.forEach((h, i) => { upper.push(`${W[i]},${MID - h} ${W[i + 1]},${MID - h}`); lower.unshift(`${W[i + 1]},${MID + h} ${W[i]},${MID + h}`); });
+const band = document.createElementNS(NS, "polygon"); band.setAttribute("points", upper.concat(lower).join(" ")); $("band").append(band);
+D.remaining.forEach((n, i) => { $("left" + i).textContent = n; });
 
 const steps = [...document.querySelectorAll(".step")];
 let at = Math.min(Math.max(+location.hash.slice(1) || 1, 1), steps.length) - 1;
@@ -317,6 +406,12 @@ function go(i) {
   history.replaceState(null, "", "#" + (at + 1)); scrollTo(0, 0);
 }
 $("prev").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1);
+const fit = () => {
+  const wide = innerWidth >= 900;
+  document.body.classList.toggle("wide", wide);
+  $("stage").style.transform = wide ? `translate(-50%,-50%) scale(${Math.min(innerWidth / 1600, innerHeight / 900)})` : "";
+};
+addEventListener("resize", fit); fit();
 addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "PageDown") go(at + 1); if (e.key === "ArrowLeft" || e.key === "PageUp") go(at - 1); });
 renderReplay(); go(at);
 </script>

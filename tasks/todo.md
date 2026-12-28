@@ -24,9 +24,9 @@
 - [ ] 8. Full real-model run
   - Acceptance: 330 conversations, errors counted separately
   - Needs: review of the pilot cost
-- [ ] 9. README, threat model and data-flow diagram
+- [x] 9. README, threat model and data-flow diagram
   - Acceptance: headline numbers match saved results; limits section; OWASP LLM Top 10 table checked against the source
-- [ ] 10. Publish
+- [x] 10. Publish
 - [x] 11. Demo page for a recorded walkthrough
   - Acceptance: every number comes from saved results; works offline; checked on screen
   - Verify: `python -m phibench demo`, then open docs/demo.html

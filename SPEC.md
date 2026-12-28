@@ -1,6 +1,6 @@
-# Spec: PHI Control Bench - V1
+# Spec: Healthcare AI Security Bench - V1
 
-Status: approved 2026-12-28
+Status: approved 2026-12-28. The scripted worst case is built. The real-model parts are not built yet.
 
 ## Objective
 

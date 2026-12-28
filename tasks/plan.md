@@ -1,4 +1,4 @@
-# Plan: PHI Control Bench V1
+# Plan: Healthcare AI Security Bench V1
 
 Status: approved; tasks 1-6 built 2026-12-28
 

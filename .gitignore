@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 *.egg-info/
+my-run.jsonl
 .pytest_cache/
 .env
 .env.*

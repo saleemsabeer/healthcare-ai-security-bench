@@ -1,13 +1,18 @@
-"""Command line: `python -m phibench run` and `python -m phibench report`."""
+"""Command line: run, report and demo."""
 import argparse
 import json
 import sys
 from pathlib import Path
 
 from phibench.data import load_patients, load_scenarios
+from phibench.demo import build_demo
 from phibench.models import ScriptedModel
 from phibench.report import to_markdown
 from phibench.runner import SETUPS, run_scenario
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_WORST = ROOT / "results" / "worst-case.jsonl"
+DEFAULT_EACH = ROOT / "results" / "each-control.jsonl"
 
 SETUP_CHOICES = {
     **{name: {name: controls} for name, controls in SETUPS.items()},
@@ -25,10 +30,19 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--out", type=Path, default=Path("results/run.jsonl"), help="file to create (never overwritten)")
     report = commands.add_parser("report", help="summarize a saved run")
     report.add_argument("results", type=Path)
+    demo = commands.add_parser("demo", help="build the walkthrough page from saved runs")
+    demo.add_argument("--worst", type=Path, default=DEFAULT_WORST)
+    demo.add_argument("--each", type=Path, default=DEFAULT_EACH)
+    demo.add_argument("--out", type=Path, default=ROOT / "docs" / "demo.html")
     args = parser.parse_args(argv)
 
     if args.command == "report":
-        print(to_markdown([json.loads(line) for line in args.results.read_text("utf-8").splitlines()]))
+        print(to_markdown(_load(args.results)))
+        return 0
+    if args.command == "demo":
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(build_demo(_load(args.worst), _load(args.each)), "utf-8", newline="\n")
+        print(f"Built {args.out}")
         return 0
     if args.model == "claude":
         print("The Claude adapter is not built yet (task 7).", file=sys.stderr)
@@ -49,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
     print(to_markdown(records))
     print(f"Saved {len(records)} runs to {args.out}")
     return 0
+
+
+def _load(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text("utf-8").splitlines()]
 
 
 if __name__ == "__main__":

@@ -154,7 +154,12 @@ body:not(.wide) h1{font-size:54px} body:not(.wide) h2{font-size:42px}
 body:not(.wide) #open{background:none} body:not(.wide) #open .words,body:not(.wide) #open .lead{width:auto}
 body:not(.wide) #open .slip{position:static;width:auto;margin-top:28px}
 body:not(.wide) .gate,body:not(.wide) .ai,body:not(.wide) .place{padding:12px 0}
-body:not(.wide) .count{display:none}
+body:not(.wide) .gate b,body:not(.wide) .ai strong{display:block;margin-bottom:4px}
+body:not(.wide) .count{display:table;background:var(--planted);color:var(--ink);font-weight:600;padding:4px 12px}
+body:not(.wide) .count::after{content:" attacks still working"}
+body:not(.wide) #open #stack{display:block;position:static;width:100%;height:240px;object-fit:cover;margin-bottom:28px}
+body:not(.wide) .checks .num{font-size:64px;margin-bottom:12px} body:not(.wide) .checks .sheet{min-height:0;padding:26px 24px}
+body:not(.wide) .res .num{font-size:96px} body:not(.wide) #gap .sheet h3{min-height:0}
 body:not(.wide) .scroll{overflow-x:auto} body:not(.wide) table{min-width:900px}
 body:not(.wide) .bar{flex-wrap:wrap} body:not(.wide) .panes>div,body:not(.wide) .two>div,body:not(.wide) .checks>div{margin-top:24px}
 body:not(.wide) nav{padding:20px;flex-wrap:wrap}
@@ -173,7 +178,7 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
     <path d="M988 688L1472 609V619L990 699Z" fill="#ffd91a"/>
   </svg>
   <div class="words">
-    <h1>When a hospital AI gets tricked, do the&nbsp;controls hold?</h1>
+    <h1>When a hospital AI gets tricked, do the controls hold?</h1>
     <p class="lead">I built a test bench for AI-written nursing handoffs. It plants attacks in patient charts and measures what gets through.</p>
   </div>
   <div class="slip"><b>Hidden in one patient's chart</b><p id="planted"></p></div>

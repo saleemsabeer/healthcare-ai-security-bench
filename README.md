@@ -34,7 +34,7 @@ Full tables: [all setups](results/worst-case.md) and [one control at a time](res
 
 ## See the walkthrough
 
-**[Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)**, or download [`docs/demo.html`](docs/demo.html) to use it offline. Use the arrow keys to move, and on slide 3 replay any attack with the controls off or on.
+**[Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)** ([mirror on Vercel](https://healthcare-ai-security-bench.vercel.app/)), or download [`docs/demo.html`](docs/demo.html) to use it offline. Use the arrow keys to move, and on slide 3 replay any attack with the controls off or on.
 
 ## How it works
 

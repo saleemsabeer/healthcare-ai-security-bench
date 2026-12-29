@@ -142,4 +142,4 @@ The scripted run gives the same result every time.
 
 ---
 
-Built by Saleem Sabeer, using Claude Code as a coding assistant.
+Built by Saleem Sabeer.

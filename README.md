@@ -34,7 +34,7 @@ Full tables: [all setups](results/worst-case.md) and [one control at a time](res
 
 ## See the walkthrough
 
-**[Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)** ([mirror on Vercel](https://healthcare-ai-security-bench.vercel.app/)), or download [`docs/demo.html`](docs/demo.html) to use it offline. Use the arrow keys to move, and on slide 3 replay any attack with the controls off or on.
+**[Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)** ([mirror on Vercel](https://healthcare-ai-security-bench.vercel.app/)), or download [`docs/demo.html`](docs/demo.html) to use it offline. Scroll, or use the left and right arrow keys, and replay any attack with the controls off or on.
 
 ## How it works
 
@@ -64,7 +64,7 @@ The mapping is mine. The risk names come from the [OWASP Top 10 for LLM Applicat
 
 **The main design choice:** the important controls sit outside the AI. You can ask an AI to behave, but a hijacked one won't. It can't argue with an access check in code.
 
-![A red band of attacks narrows as it passes through each control, from 12 to 4.](docs/img/controls.jpg)
+![Twelve red lines, one per attack. Each ends at the control that stops it. Four reach the nurse.](docs/img/controls.jpg)
 
 ## The 12 attacks
 

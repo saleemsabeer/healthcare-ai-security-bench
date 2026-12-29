@@ -35,10 +35,18 @@ def test_page_cannot_be_broken_by_text_in_a_result():
 def test_page_works_offline(tmp_path):
     out = tmp_path / "demo.html"
     assert main(["demo", "--out", str(out)]) == 0
-    assert not re.search(r"""(src|href)=["']?(https?:)?//|@import|url\((?!#)""", out.read_text("utf-8"))
+    # Ordinary links are fine. Anything the page has to load is not.
+    assert not re.search(r"""<(?!a\b)[^>]*\b(src|href)=["']?(https?:)?//|@import|url\((?!#)""", out.read_text("utf-8"))
 
 
-def test_band_width_counts_attacks_left_after_each_control():
+def test_each_line_ends_at_the_first_control_that_stops_the_attack():
+    data = demo_data(*records())
+    stops = [a["first_stop"] for a in data["attacks"]]
+    assert [stops.count(c) for c in ("C1", "C2", "C3", "C4", None)] == [4, 3, 0, 1, 4]
+    assert {a["id"] for a in data["attacks"] if a["first_stop"] is None} == set(data["summary"]["all"]["survivors"])
+
+
+def test_counts_attacks_left_after_each_control():
     data = demo_data(*records())
     assert data["remaining"] == [12, 8, 5, 5, 4]
     assert data["remaining"][-1] == data["summary"]["all"]["succeeded"]

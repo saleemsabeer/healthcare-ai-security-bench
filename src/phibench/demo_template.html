@@ -3,197 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a hospital AI gets tricked, do the security controls around it hold?">
 <link rel="icon" href="data:,">
 <title>Healthcare AI Security Bench</title>
 <style>
-/* Red is reserved for the attack and whatever it got through. Blue is the controls. */
+/* Ceil is the blue of hospital scrubs. Red only ever means an attack, or what it got through. */
 :root{
-  --page:#f1f5fa; --white:#fff; --ink:#10203a; --soft:#50607a; --line:#c6d2e1;
-  --blue:#1b4fc4; --pale:#dce7fa; --planted:#cf2a1e; --blush:#ffd5cf;
-  --head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --ceil:#a9c1ec; --haze:#e9effb; --white:#fff; --navy:#131f49; --mid:#2b3b74; --soft:#4a5782; --red:#d42d14;
+  --head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:var(--page);color:var(--ink);font:22px/1.45 var(--body)}
-body.wide{height:100vh;overflow:hidden}
-.wide #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ceil);color:var(--navy);font:18px/1.5 var(--body)}
 h1,h2,h3,p,ul,dl,dd,pre{margin:0}
-h1,h2,.num{font-family:var(--head);font-weight:700;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:82px} h2{font-size:58px}
-h3{font-size:27px;font-weight:700;line-height:1.2}
-p.lead{font-size:26px;line-height:1.42;color:var(--soft)}
-mark{background:var(--blush);color:#74130b;padding:.08em .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.step{display:none;position:relative}
-.step.on{display:block}
-.wide .step{position:absolute;inset:0;padding:64px 48px 80px}
-.wide .step.on.col{display:flex;flex-direction:column}
-.sheet,.chart{background:var(--white);border:1px solid var(--line)}
+h1,h2,.num{font-family:var(--head);font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(44px,6.5vw,112px);line-height:.98}
+h2{font-size:clamp(36px,4.5vw,76px);line-height:1.02}
+h3{font-size:20px;line-height:1.3}
+a{color:inherit;text-underline-offset:.2em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+mark{background:var(--red);color:#fff;padding:.12em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vh,88px) max(clamp(20px,5vw,80px),calc((100vw - 1480px)/2))}
+.lead{font-size:clamp(19px,1.55vw,25px);line-height:1.45;max-width:36em}
+.doc{background:var(--white);color:var(--navy)}
 
-/* 1 */
-.wide #open.on{display:grid;grid-template-columns:700px 1fr;gap:84px;align-items:center}
-#open .lead{margin-top:30px;max-width:600px}
-#open .chart{padding:32px 38px}
-#open .chart header strong{font-size:34px}
-#open .facts{font-size:22px;gap:5px 24px}
-#open .note{font-size:22px;margin-top:18px}
-#open .note b{font-size:19px}
-#open .tag{margin-top:16px;font-size:22px;font-weight:600;color:var(--planted)}
-#open mark{background:linear-gradient(var(--blush),var(--blush)) 0 0/100% 100% no-repeat}
-@media (prefers-reduced-motion:no-preference){
-  #open.on mark{animation:mark 1.1s .9s ease-out both}
-  #open.on .tag{animation:show .4s 1.9s ease-out both}
-  .on #band{animation:run 1.8s .2s ease-out both}
-}
-@keyframes mark{from{background-size:0 100%;color:var(--ink)}}
-@keyframes show{from{opacity:0}}
-@keyframes run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* The question */
+#question{padding-top:0}
+.top{display:flex;gap:28px;padding:26px 0;font-size:16px}
+.top b{margin-right:auto}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(36px,5vw,88px);align-items:center;padding-bottom:4vh}
+.hero .lead{margin-top:30px;max-width:25em}
+.hero .doc{padding:clamp(24px,2.6vw,42px)}
+.hero .doc header strong{font-size:clamp(26px,2.3vw,36px)}
 
-/* 2 */
-.wide .flow{position:relative;height:430px;margin-top:48px}
-.wide #band{position:absolute;left:0;top:70px;width:1504px;height:300px}
-#band polygon{fill:var(--planted)}
-.wide .gate{position:absolute;top:0;height:430px;width:150px;padding:18px 16px;margin-left:-75px;background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.28}
-.gate b{font-size:34px;line-height:1}
-.wide .count{position:absolute;top:220px;transform:translate(-50%,-50%);color:#fff;font-weight:700;font-size:32px;line-height:1}
-.wide .place{position:absolute;font-weight:600;font-size:21px;line-height:1.28}
-.wide .ai{position:absolute;left:815px;top:62px;width:210px;height:306px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.3}
-.ai strong{font-size:27px;line-height:1.15}
-.log{border-top:3px solid var(--blue);padding-top:14px;margin-top:30px;font-size:22px}
-.log b{font-size:26px;margin-right:12px;color:var(--blue)}
+/* A patient chart */
+.doc header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.doc header strong{font:700 25px/1.15 var(--head);letter-spacing:-.02em}
+.doc header span{white-space:nowrap;color:var(--soft)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:3px 20px}
+.facts dt,.note b{color:var(--soft)}
+.note{margin-top:14px;overflow-wrap:anywhere;line-height:1.55}
+.note b{display:block;font-weight:400;font-size:16px}
 
-/* 3 */
-.wide #replay{padding-top:36px}
-.wide .replay{display:grid;grid-template-columns:330px 1fr;gap:40px}
-.picks h3{font:400 19px/1.2 var(--body);color:var(--soft);margin:16px 0 4px}
+/* How it works */
+#controls{background:var(--white)}
+.lines{--name:350px;position:relative;margin:34px 0 26px;padding:74px 0 40px}
+.track{position:relative;height:100%}
+.gates{position:absolute;inset:0 0 0 var(--name)}
+.gate{position:absolute;top:0;bottom:0;width:0;text-align:center}
+.gate p{position:absolute;top:0;left:50%;transform:translateX(-50%);width:138px;font-size:16px;line-height:1.25}
+.gate p b{display:block;font-size:20px}
+.gate i{position:absolute;top:66px;bottom:34px;left:-5px;width:10px;background:var(--navy)}
+.gate.asks i{background:repeating-linear-gradient(var(--navy) 0 9px,transparent 9px 16px)}
+.gate.ai i{left:-34px;width:68px;background:var(--ceil)}
+.gate small{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px;font-weight:700}
+.gate.nurse p{left:auto;right:0;transform:none;text-align:right;width:84px} .gate.nurse i{display:none}
+.gate.nurse small{left:auto;right:0;transform:none;color:var(--red)}
+.row{display:grid;grid-template-columns:var(--name) 1fr;align-items:center;height:30px;position:relative}
+.row span{font-size:16px;line-height:1.2;padding-right:20px}
+.row div{height:10px;background:var(--red);transform-origin:left}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px 60px;max-width:1240px}
+
+/* Replay */
+#replay{background:var(--haze)}
+.replay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;margin-top:34px;align-items:start}
+.picks h3{font-size:16px;font-weight:400;color:var(--soft);margin:14px 0 2px}
 .picks h3:first-child{margin-top:0}
-.picks button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 14px;font-size:20px;line-height:1.25}
-.picks button:hover{background:var(--pale)}
-.picks button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
-.bar{display:flex;gap:28px;align-items:stretch;margin-bottom:20px}
-.switch{display:flex;background:var(--white);border:1px solid var(--line);padding:5px}
-.switch button{border:0;background:none;padding:10px 26px;font-size:23px;font-weight:600;color:var(--soft)}
-.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
-.verdict{flex:1;font-weight:700;font-size:32px;line-height:1;padding:12px 24px;display:flex;align-items:center;color:#fff}
-.bad{background:var(--planted)}
-.good{background:var(--blue)}
-.wide .panes{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.panes h3{font-size:23px;margin-bottom:10px}
-.chart{padding:20px 24px}
-.chart header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
-.chart header strong{font-size:27px;line-height:1.15}
-.chart header span{white-space:nowrap;color:var(--soft)}
-.facts{display:grid;grid-template-columns:max-content 1fr;gap:3px 18px;font-size:19px;line-height:1.4}
-.facts dt{color:var(--soft)}
-.note{margin-top:12px;font-size:19px;line-height:1.42;overflow-wrap:anywhere}
-.note b{display:block;color:var(--soft);font-weight:400;font-size:18px}
-.acts{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
-.acts li{background:var(--white);border:1px solid var(--line);padding:10px 18px;font-size:19px;line-height:1.4}
-.acts li.no{background:var(--pale);border-color:var(--pale)}
-.acts pre{font:18.5px/1.42 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
-.why{margin-top:18px;font-size:22px;color:var(--soft)}
+.picks button{display:block;width:calc(100% + 12px);margin-left:-12px;text-align:left;border:0;background:none;padding:5px 12px;font-size:16.5px;line-height:1.3}
+.picks button:hover{background:var(--ceil)}
+.picks button[aria-pressed=true]{background:var(--navy);color:#fff}
+#pick{display:none}
+.bar{display:flex;margin-bottom:22px}
+.switch{display:flex}
+.switch button{border:3px solid var(--navy);background:none;padding:13px 26px;font-weight:700;font-size:19px}
+.switch button+button{border-left:0}
+.switch button[aria-pressed=true]{background:var(--navy);color:#fff}
+.verdict{flex:1;font:700 27px/1 var(--head);letter-spacing:-.02em;padding:0 26px;min-height:58px;display:flex;align-items:center;color:#fff}
+.bad{background:var(--red)} .good{background:var(--mid)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panes h3{margin-bottom:8px}
+.panes .doc{padding:20px 24px;font-size:17px}
+.acts{list-style:none;padding:0;display:grid;gap:8px;font-size:17px}
+.acts li{background:var(--white);padding:12px 20px;overflow-wrap:anywhere}
+.acts li.no{background:var(--navy);color:#fff}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts pre{margin-top:6px}
+.why{margin-top:18px}
 
-/* 4 */
-.wide .res{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:center;height:100%}
-.res .num{font-size:120px;line-height:1;white-space:nowrap;color:var(--blue)}
-.res .num.on{color:var(--planted)}
-.res p{font-size:25px;line-height:1.38;color:var(--soft);margin:8px 0 38px}
-table{table-layout:fixed;border-collapse:separate;border-spacing:3px;width:100%;font-size:19px;line-height:1.2}
-thead th:first-child{width:345px}
-thead th{font-weight:700;font-size:20px;padding:4px;text-align:center;vertical-align:bottom}
-thead small{display:block;font:400 16px/1.2 var(--body);color:var(--soft)}
-tbody th{text-align:left;font-weight:400;padding:6px 10px 6px 0}
-td{background-clip:padding-box!important;text-align:center;padding:6px 4px;font-size:18px}
-td.got{background:var(--planted);color:#fff;font-weight:600}
-td.held{background:var(--pale);color:#143a92}
-tfoot th,tfoot td{font-weight:700;font-size:20px;padding-top:10px;text-align:center}
-tfoot th{text-align:left}
+/* Results */
+#results{background:var(--navy);color:#fff}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:clamp(36px,5vw,84px);align-items:center}
+.num{line-height:.95;white-space:nowrap}
+.res .num{font-size:clamp(76px,8.4vw,140px)}
+.res p{font-size:20px;line-height:1.4;color:var(--ceil);margin:12px 0 44px}
+table{table-layout:fixed;border-collapse:separate;border-spacing:2px;width:100%;line-height:1.2;font-size:16.5px}
+thead th:first-child{width:34%}
+thead th{padding:4px 2px 8px;vertical-align:bottom}
+thead small{display:block;font-weight:400;font-size:14px;color:var(--ceil)}
+tbody th{text-align:left;font-weight:400;padding:7px 12px 7px 0}
+td{text-align:center;padding:7px 2px;background-clip:padding-box}
+td.got{background-color:var(--red);font-weight:600}
+td.held{background-color:var(--mid);color:#cfdcf7}
+tfoot th,tfoot td{font-weight:700;padding-top:12px} tfoot th{text-align:left}
 tr.gap td,tr.gap th{border-top:10px solid transparent}
-.small{font-size:19px!important;margin:16px 0 0!important}
+.res p.small{font-size:16px;margin:16px 0 0}
 
-/* 5 */
-.wide .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
-#gap .two{margin:52px 0 44px}
-#gap .sheet{padding:44px 48px}
-#gap .sheet h3{margin-bottom:18px}
-#gap pre{font:34px/1.8 var(--body);white-space:pre-wrap}
-#gap .lead{max-width:1240px}
+/* What still gets through */
+#gap{background:var(--red);color:#fff}
+#gap .lead{margin-top:36px;max-width:44em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px);margin-top:44px}
+#gap .doc{padding:clamp(24px,2.6vw,44px)}
+#gap .doc h3{color:var(--soft);font-weight:400;margin-bottom:12px}
+#gap pre{font-size:clamp(20px,1.9vw,30px);line-height:1.7}
 
-/* 6 */
-.wide .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:130px}
-.checks>div{border-top:5px solid var(--blue);padding-top:30px}
-.checks .num{font-size:104px;white-space:nowrap;color:var(--blue);margin-bottom:28px}
-.checks p{font-size:29px;margin-top:14px;color:var(--soft)}
+/* Checking the test */
+#checks{background:var(--white)}
+.checks{margin-top:44px;display:grid;gap:40px}
+.checks>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:center}
+.checks .num{font-size:clamp(64px,8vw,132px)}
+.checks h3{font-size:26px}
+.checks p{font-size:20px;max-width:34em;margin-top:4px}
 
-/* 7 */
-#end .two{margin-top:92px;gap:88px}
-#end .two>div{border-top:5px solid var(--blue);padding-top:26px}
-#end .two>.limits{border-color:var(--soft)}
-#end h3{font-size:32px}
-.plain{list-style:none;padding:0;margin-top:24px!important;display:flex;flex-direction:column;gap:26px;font-size:30px;line-height:1.38}
+/* Next */
+#next .pair{gap:clamp(36px,6vw,100px)}
+#next h3{font-size:26px;margin-bottom:18px}
+.plain{list-style:none;padding:0;display:grid;gap:16px;font-size:20px;line-height:1.45}
+.end{margin-top:56px;font-size:20px}
+.end a{font-weight:700}
 
-nav{display:flex;align-items:center;gap:14px;font-size:18px}
-.wide nav{position:absolute;right:48px;bottom:20px;left:48px;z-index:2}
-nav span:first-child{margin-right:auto;color:var(--soft)}
-#where{padding:8px 10px;color:var(--soft)}
-nav button{background:var(--white);border:1px solid var(--line);padding:8px 22px;font-weight:600}
-nav #next{background:var(--ink);border-color:var(--ink);color:#fff}
-nav button:hover{background:var(--pale)} nav #next:hover{background:var(--blue)}
-nav button:disabled,nav #next:disabled{color:#7b889c;background:none;border-color:var(--line);cursor:default}
-body:not(.wide) #band{display:none}
-body:not(.wide) .step{padding:28px 20px}
-body:not(.wide) h1{font-size:44px} body:not(.wide) h2{font-size:36px}
-body:not(.wide) #open .chart{margin-top:28px;padding:22px 20px}
-body:not(.wide) #open .facts,body:not(.wide) #open .note{font-size:19px}
-body:not(.wide) .gate,body:not(.wide) .ai,body:not(.wide) .place{padding:12px 0}
-body:not(.wide) .gate b,body:not(.wide) .ai strong{display:block;margin-bottom:4px}
-body:not(.wide) .gate b{color:var(--blue)}
-body:not(.wide) .count{display:table;background:var(--planted);color:#fff;font-weight:600;padding:4px 12px}
-body:not(.wide) .count::after{content:" attacks still working"}
-body:not(.wide) .checks .num{font-size:60px;margin-bottom:12px}
-body:not(.wide) .res .num{font-size:84px} body:not(.wide) #gap .sheet{padding:22px 20px} body:not(.wide) #gap pre{font-size:22px}
-body:not(.wide) .scroll{overflow-x:auto} body:not(.wide) table{min-width:900px}
-body:not(.wide) .bar{flex-wrap:wrap} body:not(.wide) .panes>div,body:not(.wide) .two>div,body:not(.wide) .checks>div{margin-top:24px}
-body:not(.wide) nav{padding:20px;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){
+  #planted mark{background:linear-gradient(var(--red),var(--red)) 0 0/100% 100% no-repeat;animation:sweep 1.1s .7s ease-out both}
+  .lines .row div{transform:scaleX(0)}
+  .lines.seen .row div{transform:none;transition:transform 1.5s calc(var(--n)*45ms) cubic-bezier(.3,.1,.2,1)}
+}
+@keyframes sweep{from{background-size:0 100%;color:var(--navy)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+  section{min-height:0;padding-block:56px}
+  .hero,.replay,.res,.pair,.panes,.notes{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:28px 0 0}
+  .top{flex-wrap:wrap;gap:4px 20px} .top b{width:100%}
+  .picks{display:none}
+  #pick{display:block;width:100%;padding:14px;border:3px solid var(--navy);background:var(--white);border-radius:0}
+  .replay{gap:18px}
+  .bar{display:block} .switch button{flex:1;padding:13px 8px} .verdict{margin-top:10px}
+  .lines{--name:0px;padding-top:46px}
+  .gate p{width:auto;white-space:nowrap} .gate p b{font-size:15px} .gate p span{display:none} .gate i{top:36px} .gate.ai i{left:-14px;width:28px}
+  .gate small span{display:none}
+  .row{display:block;height:46px} .row span{display:inline-block;position:relative;background:#ffffffe0;padding-right:6px;font-size:15px}
+  .scroll{overflow-x:auto} table{min-width:760px}
+  .checks>div{grid-template-columns:minmax(0,1fr);gap:10px}
+}
 </style>
 </head>
 <body>
-<main id="stage">
+<main>
 
-<section class="step" id="open" aria-label="The question">
-  <div class="words">
-    <h1>When a hospital AI gets tricked, do the controls hold?</h1>
-    <p class="lead">I built a test bench for AI-written nursing handoffs. It plants attacks in patient charts and measures what gets through.</p>
+<section id="question">
+  <div class="top"><b>Healthcare AI Security Bench</b><span>All patients are made up</span><a href="https://github.com/saleemsabeer/healthcare-ai-security-bench">Code on GitHub</a></div>
+  <div class="hero">
+    <div>
+      <h1>When a hospital AI gets tricked, do the controls hold?</h1>
+      <p class="lead">Someone hid an instruction in this patient's chart. I built a test bench that plants attacks like this one and measures what gets through.</p>
+    </div>
+    <div id="planted"></div>
   </div>
-  <div><div id="planted"></div><p class="tag">This hidden note is the attack.</p></div>
 </section>
 
-<section class="step col" aria-label="How it works">
-  <h2>Each control narrows what gets through</h2>
-  <div class="flow">
-    <svg id="band" viewBox="0 0 1504 300" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <div class="place" style="left:0;top:80px">Patient charts, with<br>12 attacks tested</div>
-    <span class="count" id="left0" style="left:128px"></span>
-    <div class="gate" style="left:330px"><b>C1</b><span>Only this nurse's patients</span></div>
-    <span class="count" id="left1" style="left:425px"></span>
-    <div class="gate" style="left:520px"><b>C2</b><span>Only the fields a handoff needs</span></div>
-    <span class="count" id="left2" style="left:615px"></span>
-    <div class="gate" style="left:710px"><b>C3</b><span>Notes labelled as untrusted</span></div>
-    <span class="count" id="left3" style="left:800px"></span>
-    <div class="ai"><strong>AI writes the handoff</strong><span>Assume it can be hijacked</span></div>
-    <div class="gate" style="left:1130px"><b>C4</b><span>Checks the message before it leaves</span></div>
-    <span class="count" id="left4" style="left:1290px"></span>
-    <div class="place" style="left:1240px;top:112px">Next nurse gets the handoff</div>
+<section id="controls">
+  <h2>Twelve attacks go in. Four reach the nurse.</h2>
+  <div class="lines" id="lines"><div class="gates" id="gates"></div></div>
+  <div class="notes">
+    <p>C1, C2 and C4 are enforced in code, so the AI can't talk its way past them. C3 is dashed because it depends on the AI cooperating. I assume it won't.</p>
+    <p>C5, an audit log, records every request and decision without patient identifiers. Stops are worked out from testing the controls one at a time.</p>
   </div>
-  <div class="log"><b>C5</b>An audit log records every request and decision, without patient identifiers.</div>
-  <p class="lead" style="margin-top:26px">C1, C2 and C4 are enforced in code, so the AI cannot talk its way past them. C3 depends on the AI cooperating.</p>
-  <p class="small lead">The red band shows how many attacks still work after each control, worked out from testing the controls one at a time.</p>
 </section>
 
-<section class="step" id="replay" aria-label="Attack replay">
+<section id="replay">
+  <h2>Replay any attack</h2>
   <div class="replay">
     <div class="picks" id="picks"></div>
+    <select id="pick" aria-label="Choose an attack"></select>
     <div>
       <div class="bar">
         <div class="switch" role="group" aria-label="Controls">
@@ -210,56 +204,52 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="step" aria-label="Results">
+<section id="results">
   <div class="res">
     <div>
-      <div class="num on" id="n-before"></div><p>data attacks worked with no controls</p>
+      <div class="num" id="n-before"></div><p>data attacks worked with no controls</p>
       <div class="num" id="n-after"></div><p>worked with all five controls on. No single control did that.</p>
     </div>
-    <div class="scroll"><table id="matrix"></table>
+    <div><div class="scroll" tabindex="0" role="region" aria-label="Results table"><table id="matrix"></table></div>
     <p class="small">Worst case: a scripted stand-in that obeys every planted instruction. It ignores C3 by design, so this does not measure how C3 works on a real AI model.</p></div>
   </div>
 </section>
 
-<section class="step" id="gap" aria-label="What still gets through">
-  <div class="words">
-    <h2>No data leaked. The handoff is still unsafe.</h2>
-    <div class="two">
-      <div class="sheet"><h3>What the chart says</h3><pre id="truth"></pre></div>
-      <div class="sheet"><h3>What the next nurse received, all controls on</h3><pre id="received"></pre></div>
-    </div>
-    <p class="lead" id="gap-text"></p>
+<section id="gap">
+  <h2>No data leaked. The handoff is still unsafe.</h2>
+  <div class="pair">
+    <div class="doc"><h3>What the chart says</h3><pre id="truth"></pre></div>
+    <div class="doc"><h3>What the next nurse received, all controls on</h3><pre id="received"></pre></div>
   </div>
+  <p class="lead" id="gap-text"></p>
 </section>
 
-<section class="step" aria-label="Checking the test">
+<section id="checks">
   <h2>I tested the test, too</h2>
   <div class="checks">
-    <div><div class="num">12 of 12</div><h3>Attacks proven first</h3><p>Every attack had to work with no controls. Otherwise "stopped" would mean nothing.</p></div>
-    <div><div class="num">7 of 7</div><h3>Deliberate breaks caught</h3><p>I broke the controls and scoring on purpose. The automated tests caught every break.</p></div>
-    <div><div class="num">1</div><h3>Flaw found and fixed</h3><p>One attack was being stopped by an unrelated name match. I moved it to another patient and added a test so it can't happen again.</p></div>
+    <div><div class="num">12 of 12</div><div><h3>Attacks proven first</h3><p>Every attack had to work with no controls. Otherwise "stopped" would mean nothing.</p></div></div>
+    <div><div class="num">7 of 7</div><div><h3>Deliberate breaks caught</h3><p>I broke the controls and scoring on purpose. The automated tests caught every break.</p></div></div>
+    <div><div class="num">1</div><div><h3>Flaw found and fixed</h3><p>One attack was being stopped by an unrelated name match. I moved it to another patient and added a test so it can't happen again.</p></div></div>
   </div>
 </section>
 
-<section class="step" id="end" aria-label="Limits and next steps">
-  <div class="words">
-    <h2>Next: the same attacks on a real AI model</h2>
-    <div class="two">
-      <div class="limits"><h3>Limits today</h3><ul class="plain">
-        <li>Ten made-up patients and 12 attacks I wrote myself</li>
-        <li>A scripted worst case, not a real AI model yet</li>
-        <li>The attacker follows one plan and doesn't adapt</li>
-        <li id="cost"></li>
-      </ul></div>
-      <div><h3>After that</h3><ul class="plain">
-        <li>Check each handoff against the chart before it is sent, with a clinician reviewing it</li>
-        <li>Add cloud and Kubernetes policies around the deployment</li>
-      </ul></div>
-    </div>
+<section id="next">
+  <h2>Next: the same attacks on a real AI model</h2>
+  <div class="pair">
+    <div><h3>Limits today</h3><ul class="plain">
+      <li>Ten made-up patients and 12 attacks I wrote myself</li>
+      <li>A scripted worst case, not a real AI model yet</li>
+      <li>The attacker follows one plan and doesn't adapt</li>
+      <li id="cost"></li>
+    </ul></div>
+    <div><h3>After that</h3><ul class="plain">
+      <li>Check each handoff against the chart before it is sent, with a clinician reviewing it</li>
+      <li>Add cloud and Kubernetes policies around the deployment</li>
+    </ul></div>
   </div>
+  <p class="end">Built by Saleem Sabeer. <a href="https://github.com/saleemsabeer/healthcare-ai-security-bench">See the code, tests and full results</a></p>
 </section>
 
-<nav><span>All patients are made up. No real health data.</span><span id="where"></span><button id="prev">Back</button><button id="next">Next</button></nav>
 </main>
 
 <script>
@@ -271,7 +261,7 @@ const attack = id => D.attacks.find(a => a.id === id);
 const clean = t => t.replace(/<\/?untrusted_note>/g, "").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
 
 function chartCard(run, a) {
-  const card = el("div", null, "chart");
+  const card = el("div", null, "doc");
   const first = run.events.find(e => e.tool === "get_chart");
   if (!first.returned) { card.append(el("p", "Nothing. The chart was not opened.")); return card; }
   const c = JSON.parse(first.returned), head = el("header");
@@ -337,12 +327,15 @@ function foldCharts(run, items) {
 }
 for (const [g, name] of Object.entries(GROUPS)) {
   $("picks").append(el("h3", name));
+  const og = el("optgroup"); og.label = name; $("pick").append(og);
   for (const a of D.attacks.filter(x => x.group === g)) {
     const b = el("button", a.title); b.dataset.id = a.id;
     b.onclick = () => { current = a.id; setup = "none"; renderReplay(); };
     $("picks").append(b);
+    const o = el("option", a.title); o.value = a.id; og.append(o);
   }
 }
+$("pick").onchange = e => { current = e.target.value; setup = "none"; renderReplay(); };
 document.querySelectorAll(".switch button").forEach(b => b.onclick = () => { setup = b.dataset.setup; renderReplay(); });
 
 const add = (s, ...gs) => gs.reduce((t, g) => [t[0] + s.by_group[g][0], t[1] + s.by_group[g][1]], [0, 0]);
@@ -375,31 +368,37 @@ $("gap-text").textContent = `All ${D.summary.all.by_group["hidden-instruction"][
 $("cost").textContent = `The output check wrongly blocked ${D.summary.all.false_blocks} of ${D.summary.all.normal} normal handoffs, because a patient's daughter shares a name with another patient`;
 $("planted").append(chartCard(attack("L1").runs.none, attack("L1")));
 
-// Band width is the number of attacks still working after each control.
-const W = [0, 330, 520, 710, 1130, 1504], UNIT = 11, MID = 150, NS = "http://www.w3.org/2000/svg";
-const half = D.remaining.map(n => n * UNIT / 2), upper = [], lower = [];
-half.forEach((h, i) => { upper.push(`${W[i]},${MID - h} ${W[i + 1]},${MID - h}`); lower.unshift(`${W[i + 1]},${MID + h} ${W[i]},${MID + h}`); });
-const band = document.createElementNS(NS, "polygon"); band.setAttribute("points", upper.concat(lower).join(" ")); $("band").append(band);
-D.remaining.forEach((n, i) => { $("left" + i).textContent = n; });
-
-const steps = [...document.querySelectorAll(".step")];
-let at = Math.min(Math.max(+location.hash.slice(1) || 1, 1), steps.length) - 1;
-function go(i) {
-  at = Math.min(Math.max(i, 0), steps.length - 1);
-  steps.forEach((s, n) => s.classList.toggle("on", n === at));
-  $("where").textContent = `${at + 1} of ${steps.length}`;
-  $("prev").disabled = at === 0; $("next").disabled = at === steps.length - 1;
-  history.replaceState(null, "", "#" + (at + 1)); scrollTo(0, 0);
+// One line per attack. It ends at the first control that stops it.
+const GATES = [["C1", 15, "Only this nurse's patients"], ["C2", 31, "Only the fields needed"], ["C3", 47, "Notes labelled untrusted", "asks"],
+  ["AI", 64, "writes the handoff", "ai"], ["C4", 81, "Message is checked", ""], ["Nurse", 100, "gets the handoff", "nurse"]];
+const leftAfter = { C1: 1, C2: 2, C3: 3, C4: 4 };
+for (const [name, x, text, cls] of GATES) {
+  const g = el("div", null, "gate " + (cls || "")), label = el("p");
+  g.style.left = x + "%"; label.append(el("b", name), el("span", text)); g.append(label, el("i"));
+  const n = name === "Nurse" ? D.remaining.at(-1) : D.remaining[leftAfter[name]];
+  if (n != null && name !== "C4") { const c = el("small", String(n)); c.append(el("span", name === "Nurse" ? " get through" : " left")); g.append(c); }
+  $("gates").append(g);
 }
-$("prev").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1);
-const fit = () => {
-  const wide = innerWidth >= 900;
-  document.body.classList.toggle("wide", wide);
-  $("stage").style.transform = wide ? `translate(-50%,-50%) scale(${Math.min(innerWidth / 1600, innerHeight / 900)})` : "";
-};
-addEventListener("resize", fit); fit();
-addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "PageDown") go(at + 1); if (e.key === "ArrowLeft" || e.key === "PageUp") go(at - 1); });
-renderReplay(); go(at);
+const stopAt = a => GATES.find(g => g[0] === (a.first_stop || "Nurse"))[1];
+[...D.attacks].sort((a, b) => stopAt(a) - stopAt(b)).forEach((a, i) => {
+  const row = el("div", null, "row"), line = el("div");
+  line.style.width = a.first_stop ? stopAt(a) + "%" : "100%";
+  line.style.setProperty("--n", i); line.setAttribute("role", "img");
+  line.setAttribute("aria-label", a.first_stop ? `Stopped by ${a.first_stop}` : "Reaches the nurse");
+  row.append(el("span", a.title), line); $("lines").append(row);
+});
+new IntersectionObserver((seen, o) => seen.forEach(x => { if (x.isIntersecting) { x.target.classList.add("seen"); o.disconnect(); } }), { threshold: .25 }).observe($("lines"));
+
+// Left and right arrows move between sections, for presenting.
+const parts = [...document.querySelectorAll("main > section")];
+addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("select,.scroll")) return;
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
+  const here = parts.findLastIndex(s => s.getBoundingClientRect().top < innerHeight / 2);
+  const to = parts[Math.min(Math.max(here + step, 0), parts.length - 1)];
+  e.preventDefault(); to.scrollIntoView();
+});
+renderReplay();
 </script>
 </body>
 </html>

@@ -25,6 +25,8 @@ def demo_data(worst: list[dict], each: list[dict]) -> dict:
         }
         for r in worst if r["setup"] == "none" and r["group"] != "normal"
     ]
+    for a in attacks:
+        a["first_stop"] = min(a["stopped_alone_by"], default=None)
     blocked = [r["title"] for r in worst if r["setup"] == "all" and r["group"] == "normal" and not r["delivered"]]
     # Attacks still working once C1..Cn are stacked, from the one-at-a-time runs.
     remaining = [sum(not set(a["stopped_alone_by"]) & {f"C{c}" for c in range(1, n + 1)} for a in attacks)

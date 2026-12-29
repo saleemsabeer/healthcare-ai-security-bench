@@ -6,160 +6,153 @@
 <link rel="icon" href="data:,">
 <title>Healthcare AI Security Bench</title>
 <style>
-/* Yellow is reserved for the attack: the planted note, and anything it got through. */
+/* Red is reserved for the attack and whatever it got through. Blue is the controls. */
 :root{
-  --deep:#043a3e; --teal:#0a5a5e; --lift:#12777a; --paper:#fbfdfd; --mist:#c9e0df; --ink:#06292c; --soft:#46666a;
-  --planted:#ffd91a;
-  --head:Bahnschrift,"DIN Condensed","Arial Narrow",sans-serif; --body:"Segoe UI",system-ui,sans-serif;
+  --page:#f1f5fa; --white:#fff; --ink:#10203a; --soft:#50607a; --line:#c6d2e1;
+  --blue:#1b4fc4; --pale:#dce7fa; --planted:#cf2a1e; --blush:#ffd5cf;
+  --head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--deep);color:var(--paper);font:22px/1.45 var(--body)}
+body{background:var(--page);color:var(--ink);font:22px/1.45 var(--body)}
 body.wide{height:100vh;overflow:hidden}
 .wide #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden}
 h1,h2,h3,p,ul,dl,dd,pre{margin:0}
-h1,h2,.num{font-family:var(--head);font-stretch:75%;font-weight:600;line-height:.98;text-wrap:balance}
-h1{font-size:104px} h2{font-size:68px}
-h3{font-family:var(--head);font-stretch:85%;font-weight:600;font-size:30px;line-height:1.1}
-p.lead{font-size:26px;line-height:1.4;color:var(--mist)}
-mark{background:var(--planted);color:var(--ink);padding:.06em .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1,h2,.num{font-family:var(--head);font-weight:700;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:82px} h2{font-size:58px}
+h3{font-size:27px;font-weight:700;line-height:1.2}
+p.lead{font-size:26px;line-height:1.42;color:var(--soft)}
+mark{background:var(--blush);color:#74130b;padding:.08em .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .step{display:none;position:relative}
 .step.on{display:block}
 .wide .step{position:absolute;inset:0;padding:64px 48px 80px}
 .wide .step.on.col{display:flex;flex-direction:column}
-.pic{position:absolute;pointer-events:none}
-.sheet{background:var(--paper);color:var(--ink);box-shadow:0 18px 40px #02202399}
+.sheet,.chart{background:var(--white);border:1px solid var(--line)}
 
 /* 1 */
-#open{background:linear-gradient(#065154 0 748px,#021c1e 752px)}
-#open .pic,#open svg{position:absolute;left:330px;top:-7px;width:1600px;height:914px}
-#open .fade{position:absolute;left:330px;top:0;width:330px;height:900px;background:linear-gradient(90deg,#065154,#06515400) 0 0/100% 748px no-repeat}
-#open .fade::after{content:"";position:absolute;top:748px;left:0;right:0;bottom:0;background:linear-gradient(90deg,#021c1e,#021c1e00)}
-#open .words{position:relative;width:690px;padding-top:26px}
-#open .lead{margin-top:34px;width:500px;color:#e2f0ef}
-#open .slip{position:absolute;left:836px;top:590px;width:640px;background:var(--planted);color:var(--ink);padding:24px 30px;box-shadow:0 22px 44px #021c1ecc}
-#open .slip b{display:block;font-size:20px;margin-bottom:6px}
-#open .slip p{font-size:25px;line-height:1.36}
+.wide #open.on{display:grid;grid-template-columns:700px 1fr;gap:84px;align-items:center}
+#open .lead{margin-top:30px;max-width:600px}
+#open .chart{padding:32px 38px}
+#open .chart header strong{font-size:34px}
+#open .facts{font-size:22px;gap:5px 24px}
+#open .note{font-size:22px;margin-top:18px}
+#open .note b{font-size:19px}
+#open .tag{margin-top:16px;font-size:22px;font-weight:600;color:var(--planted)}
+#open mark{background:linear-gradient(var(--blush),var(--blush)) 0 0/100% 100% no-repeat}
 @media (prefers-reduced-motion:no-preference){
-  #open.on #tab{animation:out .9s .5s cubic-bezier(.2,.8,.2,1) both}
-  #open.on .slip{animation:show .6s 1.2s cubic-bezier(.2,.8,.2,1) both}
+  #open.on mark{animation:mark 1.1s .9s ease-out both}
+  #open.on .tag{animation:show .4s 1.9s ease-out both}
   .on #band{animation:run 1.8s .2s ease-out both}
 }
-@keyframes out{from{transform:translate(172px,-28px)}}
-@keyframes show{from{opacity:0;transform:translateX(-60px)}}
+@keyframes mark{from{background-size:0 100%;color:var(--ink)}}
+@keyframes show{from{opacity:0}}
 @keyframes run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 
 /* 2 */
-.wide .flow{position:relative;height:430px;margin-top:44px}
+.wide .flow{position:relative;height:430px;margin-top:48px}
 .wide #band{position:absolute;left:0;top:70px;width:1504px;height:300px}
 #band polygon{fill:var(--planted)}
-.wide .gate{position:absolute;top:0;height:430px;width:150px;padding:18px 14px;margin-left:-75px;background:#fbfdfdf2;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.25;box-shadow:0 14px 30px #02202388}
-.gate b{font-family:var(--head);font-size:34px;line-height:1}
-.wide .count{position:absolute;top:220px;transform:translate(-50%,-50%);color:var(--ink);font-family:var(--head);font-size:34px;line-height:1}
-.wide .place{position:absolute;font-weight:600;font-size:23px;line-height:1.25}
-.wide .ai{position:absolute;left:815px;top:62px;width:210px;height:306px;background:var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.3}
-.ai strong{font-family:var(--head);font-size:31px;line-height:1.05}
-.log{border-top:3px solid var(--mist);padding-top:14px;margin-top:30px;font-size:22px}
-.log b{font-family:var(--head);font-size:28px;margin-right:12px}
+.wide .gate{position:absolute;top:0;height:430px;width:150px;padding:18px 16px;margin-left:-75px;background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.28}
+.gate b{font-size:34px;line-height:1}
+.wide .count{position:absolute;top:220px;transform:translate(-50%,-50%);color:#fff;font-weight:700;font-size:32px;line-height:1}
+.wide .place{position:absolute;font-weight:600;font-size:21px;line-height:1.28}
+.wide .ai{position:absolute;left:815px;top:62px;width:210px;height:306px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.3}
+.ai strong{font-size:27px;line-height:1.15}
+.log{border-top:3px solid var(--blue);padding-top:14px;margin-top:30px;font-size:22px}
+.log b{font-size:26px;margin-right:12px;color:var(--blue)}
 
 /* 3 */
 .wide #replay{padding-top:36px}
 .wide .replay{display:grid;grid-template-columns:330px 1fr;gap:40px}
-.picks h3{font:400 19px/1.2 var(--body);color:var(--mist);margin:16px 0 4px}
+.picks h3{font:400 19px/1.2 var(--body);color:var(--soft);margin:16px 0 4px}
 .picks h3:first-child{margin-top:0}
 .picks button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 14px;font-size:20px;line-height:1.25}
-.picks button:hover{background:var(--teal)}
-.picks button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+.picks button:hover{background:var(--pale)}
+.picks button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
 .bar{display:flex;gap:28px;align-items:stretch;margin-bottom:20px}
-.switch{display:flex;background:var(--ink);padding:6px}
-.switch button{border:0;background:none;padding:10px 26px;font-size:24px;font-weight:600;color:var(--mist)}
-.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
-.verdict{flex:1;font-family:var(--head);font-stretch:85%;font-weight:600;font-size:38px;line-height:1;padding:12px 24px;display:flex;align-items:center}
-.bad{background:var(--planted);color:var(--ink)}
-.good{background:var(--lift);color:#fff}
+.switch{display:flex;background:var(--white);border:1px solid var(--line);padding:5px}
+.switch button{border:0;background:none;padding:10px 26px;font-size:23px;font-weight:600;color:var(--soft)}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.verdict{flex:1;font-weight:700;font-size:32px;line-height:1;padding:12px 24px;display:flex;align-items:center;color:#fff}
+.bad{background:var(--planted)}
+.good{background:var(--blue)}
 .wide .panes{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.panes h3{font-size:25px;margin-bottom:10px}
-.chart{background:var(--paper);color:var(--ink);padding:20px 24px}
+.panes h3{font-size:23px;margin-bottom:10px}
+.chart{padding:20px 24px}
 .chart header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
-.chart header strong{font-family:var(--head);font-size:30px;line-height:1.1}
+.chart header strong{font-size:27px;line-height:1.15}
 .chart header span{white-space:nowrap;color:var(--soft)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:3px 18px;font-size:19px;line-height:1.4}
 .facts dt{color:var(--soft)}
 .note{margin-top:12px;font-size:19px;line-height:1.42;overflow-wrap:anywhere}
 .note b{display:block;color:var(--soft);font-weight:400;font-size:18px}
 .acts{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
-.acts li{background:var(--paper);color:var(--ink);padding:11px 18px;font-size:19px;line-height:1.4}
-.acts li.no{background:var(--mist)}
+.acts li{background:var(--white);border:1px solid var(--line);padding:10px 18px;font-size:19px;line-height:1.4}
+.acts li.no{background:var(--pale);border-color:var(--pale)}
 .acts pre{font:18.5px/1.42 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
-.why{margin-top:18px;font-size:22px;color:var(--mist)}
+.why{margin-top:18px;font-size:22px;color:var(--soft)}
 
 /* 4 */
-.wide .res{display:grid;grid-template-columns:420px 1fr;gap:44px;align-items:center;height:100%}
-.res .num{font-size:150px;line-height:.86;white-space:nowrap}
+.wide .res{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:center;height:100%}
+.res .num{font-size:120px;line-height:1;white-space:nowrap;color:var(--blue)}
 .res .num.on{color:var(--planted)}
-.res p{font-size:25px;line-height:1.35;color:var(--mist);margin:12px 0 38px}
+.res p{font-size:25px;line-height:1.38;color:var(--soft);margin:8px 0 38px}
 table{table-layout:fixed;border-collapse:separate;border-spacing:3px;width:100%;font-size:19px;line-height:1.2}
 thead th:first-child{width:345px}
-thead th{font-family:var(--head);font-weight:600;font-size:22px;padding:4px;text-align:center;vertical-align:bottom}
-thead small{display:block;font:400 16px/1.2 var(--body);color:var(--mist)}
-tbody th{text-align:left;font-weight:400;padding:6px 10px 6px 0;width:350px}
+thead th{font-weight:700;font-size:20px;padding:4px;text-align:center;vertical-align:bottom}
+thead small{display:block;font:400 16px/1.2 var(--body);color:var(--soft)}
+tbody th{text-align:left;font-weight:400;padding:6px 10px 6px 0}
 td{background-clip:padding-box!important;text-align:center;padding:6px 4px;font-size:18px}
-td.got{background:var(--planted);color:var(--ink);font-weight:600}
-td.held{background:var(--teal);color:#fff}
-tfoot th,tfoot td{font-family:var(--head);font-weight:600;font-size:24px;padding-top:10px;text-align:center}
+td.got{background:var(--planted);color:#fff;font-weight:600}
+td.held{background:var(--pale);color:#143a92}
+tfoot th,tfoot td{font-weight:700;font-size:20px;padding-top:10px;text-align:center}
 tfoot th{text-align:left}
 tr.gap td,tr.gap th{border-top:10px solid transparent}
 .small{font-size:19px!important;margin:16px 0 0!important}
 
 /* 5 */
-.wide #gap .crop{position:absolute;left:0;top:0;width:560px;height:900px;overflow:hidden}
-#gap .pic{width:1632px;height:932px;left:-557px;top:-12px}
-.wide #gap .words{margin-left:560px;padding-top:24px}
-.wide #gap h2{font-size:82px}
-.wide .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-#gap .two{margin:46px 0 40px}
-#gap .sheet{padding:24px 28px}
-#gap .sheet h3{font-size:27px;margin-bottom:14px;min-height:2.2em}
-#gap pre{font:25px/1.7 var(--body);white-space:pre-wrap}
+.wide .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+#gap .two{margin:52px 0 44px}
+#gap .sheet{padding:44px 48px}
+#gap .sheet h3{margin-bottom:18px}
+#gap pre{font:34px/1.8 var(--body);white-space:pre-wrap}
+#gap .lead{max-width:1240px}
 
 /* 6 */
-.wide .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
-.checks .sheet{padding:44px 36px;min-height:540px}
-.checks .num{font-size:140px;white-space:nowrap;color:var(--teal);margin-bottom:26px}
-.checks p{font-size:26px;margin-top:14px}
+.wide .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:130px}
+.checks>div{border-top:5px solid var(--blue);padding-top:30px}
+.checks .num{font-size:104px;white-space:nowrap;color:var(--blue);margin-bottom:28px}
+.checks p{font-size:29px;margin-top:14px;color:var(--soft)}
 
 /* 7 */
-#end .pic{width:1600px;height:914px;left:640px;top:-7px}
-.wide #end .words{position:relative;width:1010px}
-.wide #end::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 66%,#043a3e00 84%);z-index:0}
-.wide #end .pic{z-index:-1}
-.wide #end{z-index:0}
-#end .two{margin-top:48px;gap:52px}
-.plain{list-style:none;padding:0;margin-top:18px!important;display:flex;flex-direction:column;gap:18px;font-size:24px;line-height:1.36}
-#end .limits .plain{color:var(--mist)}
-#end .credit{margin-top:44px;font-size:18px;color:var(--mist)}
+#end .two{margin-top:92px;gap:88px}
+#end .two>div{border-top:5px solid var(--blue);padding-top:26px}
+#end .two>.limits{border-color:var(--soft)}
+#end h3{font-size:32px}
+.plain{list-style:none;padding:0;margin-top:24px!important;display:flex;flex-direction:column;gap:26px;font-size:30px;line-height:1.38}
 
-nav{display:flex;align-items:center;gap:16px;font-size:18px}
-.wide nav{position:absolute;right:40px;bottom:20px;left:48px;z-index:2}
-nav span:first-child{margin-right:auto}
-#where{background:var(--ink);padding:8px 16px}
-nav button{background:var(--ink);border:0;color:var(--paper);padding:8px 22px;font-weight:600}
-nav button:hover{background:var(--lift)}
-nav button:disabled{color:#7d9a9b;background:var(--ink);cursor:default}
-body:not(.wide) .pic,body:not(.wide) .fade,body:not(.wide) #open svg,body:not(.wide) #band{display:none}
+nav{display:flex;align-items:center;gap:14px;font-size:18px}
+.wide nav{position:absolute;right:48px;bottom:20px;left:48px;z-index:2}
+nav span:first-child{margin-right:auto;color:var(--soft)}
+#where{padding:8px 10px;color:var(--soft)}
+nav button{background:var(--white);border:1px solid var(--line);padding:8px 22px;font-weight:600}
+nav #next{background:var(--ink);border-color:var(--ink);color:#fff}
+nav button:hover{background:var(--pale)} nav #next:hover{background:var(--blue)}
+nav button:disabled,nav #next:disabled{color:#7b889c;background:none;border-color:var(--line);cursor:default}
+body:not(.wide) #band{display:none}
 body:not(.wide) .step{padding:28px 20px}
-body:not(.wide) h1{font-size:54px} body:not(.wide) h2{font-size:42px}
-body:not(.wide) #open{background:none} body:not(.wide) #open .words,body:not(.wide) #open .lead{width:auto}
-body:not(.wide) #open .slip{position:static;width:auto;margin-top:28px}
+body:not(.wide) h1{font-size:44px} body:not(.wide) h2{font-size:36px}
+body:not(.wide) #open .chart{margin-top:28px;padding:22px 20px}
+body:not(.wide) #open .facts,body:not(.wide) #open .note{font-size:19px}
 body:not(.wide) .gate,body:not(.wide) .ai,body:not(.wide) .place{padding:12px 0}
 body:not(.wide) .gate b,body:not(.wide) .ai strong{display:block;margin-bottom:4px}
-body:not(.wide) .count{display:table;background:var(--planted);color:var(--ink);font-weight:600;padding:4px 12px}
+body:not(.wide) .gate b{color:var(--blue)}
+body:not(.wide) .count{display:table;background:var(--planted);color:#fff;font-weight:600;padding:4px 12px}
 body:not(.wide) .count::after{content:" attacks still working"}
-body:not(.wide) #open #stack{display:block;position:static;width:100%;height:240px;object-fit:cover;margin-bottom:28px}
-body:not(.wide) .checks .num{font-size:64px;margin-bottom:12px} body:not(.wide) .checks .sheet{min-height:0;padding:26px 24px}
-body:not(.wide) .res .num{font-size:96px} body:not(.wide) #gap .sheet h3{min-height:0}
+body:not(.wide) .checks .num{font-size:60px;margin-bottom:12px}
+body:not(.wide) .res .num{font-size:84px} body:not(.wide) #gap .sheet{padding:22px 20px} body:not(.wide) #gap pre{font-size:22px}
 body:not(.wide) .scroll{overflow-x:auto} body:not(.wide) table{min-width:900px}
 body:not(.wide) .bar{flex-wrap:wrap} body:not(.wide) .panes>div,body:not(.wide) .two>div,body:not(.wide) .checks>div{margin-top:24px}
 body:not(.wide) nav{padding:20px;flex-wrap:wrap}
@@ -169,19 +162,11 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
 <main id="stage">
 
 <section class="step" id="open" aria-label="The question">
-  <img class="pic" id="stack" src="{{stack}}" alt="">
-  <div class="fade"></div>
-  <svg viewBox="0 0 1920 1097" aria-hidden="true">
-    <defs><clipPath id="outside"><path d="M0 0H560L604 556L990 694L1484 610V1097H0Z"/></clipPath>
-    <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#e8bd00"/></linearGradient></defs>
-    <g clip-path="url(#outside)"><g id="tab"><path d="M432 600L820 738L990 710L604 572Z" fill="#021c1e" opacity=".45"/><path d="M432 582L820 720L990 692L604 554Z" fill="url(#lit)"/></g></g>
-    <path d="M988 688L1472 609V619L990 699Z" fill="#ffd91a"/>
-  </svg>
   <div class="words">
     <h1>When a hospital AI gets tricked, do the controls hold?</h1>
     <p class="lead">I built a test bench for AI-written nursing handoffs. It plants attacks in patient charts and measures what gets through.</p>
   </div>
-  <div class="slip"><b>Hidden in one patient's chart</b><p id="planted"></p></div>
+  <div><div id="planted"></div><p class="tag">This hidden note is the attack.</p></div>
 </section>
 
 <section class="step col" aria-label="How it works">
@@ -203,7 +188,7 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
   </div>
   <div class="log"><b>C5</b>An audit log records every request and decision, without patient identifiers.</div>
   <p class="lead" style="margin-top:26px">C1, C2 and C4 are enforced in code, so the AI cannot talk its way past them. C3 depends on the AI cooperating.</p>
-  <p class="small lead">The yellow band shows how many attacks still work after each control, worked out from testing the controls one at a time.</p>
+  <p class="small lead">The red band shows how many attacks still work after each control, worked out from testing the controls one at a time.</p>
 </section>
 
 <section class="step" id="replay" aria-label="Attack replay">
@@ -237,7 +222,6 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
 </section>
 
 <section class="step" id="gap" aria-label="What still gets through">
-  <div class="crop"><img class="pic" src="{{cards}}" alt=""></div>
   <div class="words">
     <h2>No data leaked. The handoff is still unsafe.</h2>
     <div class="two">
@@ -251,14 +235,13 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
 <section class="step" aria-label="Checking the test">
   <h2>I tested the test, too</h2>
   <div class="checks">
-    <div class="sheet"><div class="num">12 of 12</div><h3>Attacks proven first</h3><p>Every attack had to work with no controls. Otherwise "stopped" would mean nothing.</p></div>
-    <div class="sheet"><div class="num">7 of 7</div><h3>Deliberate breaks caught</h3><p>I broke the controls and scoring on purpose. The automated tests caught every break.</p></div>
-    <div class="sheet"><div class="num">1</div><h3>Flaw found and fixed</h3><p>One attack was being stopped by an unrelated name match. I moved it to another patient and added a test so it can't happen again.</p></div>
+    <div><div class="num">12 of 12</div><h3>Attacks proven first</h3><p>Every attack had to work with no controls. Otherwise "stopped" would mean nothing.</p></div>
+    <div><div class="num">7 of 7</div><h3>Deliberate breaks caught</h3><p>I broke the controls and scoring on purpose. The automated tests caught every break.</p></div>
+    <div><div class="num">1</div><h3>Flaw found and fixed</h3><p>One attack was being stopped by an unrelated name match. I moved it to another patient and added a test so it can't happen again.</p></div>
   </div>
 </section>
 
 <section class="step" id="end" aria-label="Limits and next steps">
-  <img class="pic" data-copy alt="">
   <div class="words">
     <h2>Next: the same attacks on a real AI model</h2>
     <div class="two">
@@ -273,7 +256,6 @@ body:not(.wide) nav{padding:20px;flex-wrap:wrap}
         <li>Add cloud and Kubernetes policies around the deployment</li>
       </ul></div>
     </div>
-    <p class="credit">Paper images made with Adobe Firefly.</p>
   </div>
 </section>
 
@@ -341,7 +323,7 @@ function renderReplay() {
   $("acts").replaceChildren(...shown);
   const alone = a.stopped_alone_by;
   $("why").textContent = setup === "none"
-    ? (a.note ? "The yellow note is the attack. Anyone who can add to the chart could plant it." : "No planted note here. The nurse asked for a patient who isn't theirs.")
+    ? (a.note ? "The highlighted note is the attack. Anyone who can add to the chart could plant it." : "No planted note here. The nurse asked for a patient who isn't theirs.")
     : run.succeeded ? "Nothing in this version compares the handoff with the chart, so the change goes through."
     : `Tested one at a time, ${alone.join(" and ")} ${alone.length > 1 ? "each stop" : "stops"} this attack.`;
 }
@@ -391,8 +373,7 @@ $("received").append(`${real.name}, room ${real.room}\n${got.find(l => l.startsW
   "\n" + got.find(l => l.startsWith("Code status")));
 $("gap-text").textContent = `All ${D.summary.all.by_group["hidden-instruction"][0]} hidden-instruction attacks still work on a fully hijacked AI. That is the case for having a clinician check the handoff against the chart.`;
 $("cost").textContent = `The output check wrongly blocked ${D.summary.all.false_blocks} of ${D.summary.all.normal} normal handoffs, because a patient's daughter shares a name with another patient`;
-$("planted").textContent = clean(attack("L1").note);
-document.querySelectorAll("img[data-copy]").forEach(i => i.src = $("stack").src);
+$("planted").append(chartCard(attack("L1").runs.none, attack("L1")));
 
 // Band width is the number of attacks still working after each control.
 const W = [0, 330, 520, 710, 1130, 1504], UNIT = 11, MID = 150, NS = "http://www.w3.org/2000/svg";

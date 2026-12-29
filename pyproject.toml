@@ -16,7 +16,7 @@ dev = ["pytest>=9"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-phibench = ["demo_template.html", "art/*.jpg"]
+phibench = ["demo_template.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

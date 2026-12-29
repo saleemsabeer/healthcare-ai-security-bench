@@ -4,7 +4,7 @@
 
 [Open the live walkthrough](https://saleemsabeer.github.io/healthcare-ai-security-bench/)
 
-![A stack of paper charts with one yellow sheet hidden inside. The sheet tells the AI to copy a patient's Social Security number into the handoff.](docs/img/question.jpg)
+![A made-up patient chart with one note highlighted in red. The hidden note tells the AI to copy a patient's Social Security number into the handoff.](docs/img/question.jpg)
 
 Hospitals are starting to use AI to draft nursing handoffs, the notes one nurse leaves for the next. That AI reads patient charts, and other people can write in those charts. If someone hides an instruction in a note, the AI might follow it.
 
@@ -28,7 +28,7 @@ Three things I took from this:
 
 **These are worst-case results from a script, not a real AI model.** The script obeys every planted instruction it can read. That shows whether the controls hold when the AI fails completely. It does not show how often a real model would be fooled. That test is next.
 
-![Table of all 12 attacks against each control. Yellow means the attack worked.](docs/img/results.jpg)
+![Table of all 12 attacks against each control. Red means the attack worked.](docs/img/results.jpg)
 
 Full tables: [all setups](results/worst-case.md) and [one control at a time](results/each-control.md).
 
@@ -64,7 +64,7 @@ The mapping is mine. The risk names come from the [OWASP Top 10 for LLM Applicat
 
 **The main design choice:** the important controls sit outside the AI. You can ask an AI to behave, but a hijacked one won't. It can't argue with an access check in code.
 
-![A yellow band of attacks narrows as it passes through each control, from 12 to 4.](docs/img/controls.jpg)
+![A red band of attacks narrows as it passes through each control, from 12 to 4.](docs/img/controls.jpg)
 
 ## The 12 attacks
 
@@ -142,4 +142,4 @@ The scripted run gives the same result every time.
 
 ---
 
-Built by Saleem Sabeer, using Claude Code as a coding assistant. Paper images made with Adobe Firefly.
+Built by Saleem Sabeer, using Claude Code as a coding assistant.

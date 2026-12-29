@@ -1,5 +1,4 @@
 """Build the walkthrough page from saved runs, so its numbers cannot drift from the results."""
-import base64
 import json
 from pathlib import Path
 
@@ -7,7 +6,6 @@ from phibench.data import load_patients, load_scenarios
 from phibench.report import summarize
 
 TEMPLATE = Path(__file__).with_name("demo_template.html")
-ART = Path(__file__).with_name("art")
 
 
 def demo_data(worst: list[dict], each: list[dict]) -> dict:
@@ -42,7 +40,4 @@ def _replay(run: dict) -> dict:
 def build_demo(worst: list[dict], each: list[dict]) -> str:
     data = json.dumps(demo_data(worst, each), ensure_ascii=False).replace("<", "\\u003c")
     page = TEMPLATE.read_text("utf-8")
-    for name in ("stack", "cards"):
-        picture = base64.b64encode((ART / f"{name}.jpg").read_bytes()).decode()
-        page = page.replace("{{" + name + "}}", f"data:image/jpeg;base64,{picture}")
     return page.replace("/*DATA*/null", data)

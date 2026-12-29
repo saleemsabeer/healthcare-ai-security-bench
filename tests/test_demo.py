@@ -44,7 +44,6 @@ def test_band_width_counts_attacks_left_after_each_control():
     assert data["remaining"][-1] == data["summary"]["all"]["succeeded"]
 
 
-def test_pictures_are_inside_the_page():
+def test_page_uses_no_pictures():
     page = build_demo(*records())
-    assert page.count("data:image/jpeg;base64,") == 2
-    assert "{{" not in page
+    assert "<img" not in page and "data:image" not in page
